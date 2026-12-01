@@ -143,6 +143,34 @@ details.sqlbox pre{background:#14201a;color:#cfe8d8;border-radius:10px;padding:1
 .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px}
 .progress i{display:block;height:100%;background:var(--brand)}
 .rank-num{font-family:"IBM Plex Mono";font-weight:600;color:var(--amber);min-width:2ch}
+/* ---------- varejo/atacado, frete, relatórios ---------- */
+.atacado-line{color:var(--brand);font-weight:700;font-size:.78rem}
+.modo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.modo-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:10px;padding:.6rem .5rem;font-weight:700;min-height:2.75rem}
+.modo-tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.frete-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;background:var(--surface)}
+.frete-box h4{margin:0 0 8px;font-family:"Archivo";font-size:1rem}
+.pagador-group{display:flex;gap:8px;flex-wrap:wrap}
+.pagador-group button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:.45rem .9rem;font-weight:600;min-height:2.5rem}
+.pagador-group button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.pct-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pct-chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .7rem;font-weight:600;min-height:2.25rem}
+.pct-chips button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.va-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.va-box{background:var(--surface2);border-radius:10px;padding:12px}
+.va-box small{color:var(--ink2);font-weight:600;display:block;font-size:.8rem}
+.va-box b{font-family:"Archivo";font-size:1.25rem}
+.va-box.atac{background:var(--brand-soft)}
+.kv-rows{display:grid;gap:4px;font-size:.92rem}
+.kv-rows .kv{display:flex;justify-content:space-between;gap:14px}
+.kv-rows .kv span{color:var(--ink2)}
+.rel-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.rel-table th{text-align:left;padding:6px 6px;border-bottom:2px solid #c9d2ca;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#4c5a51}
+.rel-table td{padding:6px;border-bottom:1px solid #e3e9e4;vertical-align:top}
+.rel-table td.r,.rel-table th.r{text-align:right;white-space:nowrap}
+.rel-day{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #c9d2ca;padding:10px 0 4px;font-weight:800;font-family:"Archivo"}
+.alert-repo{border:1px solid var(--amber);background:var(--amber-soft);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.alert-repo h3{color:var(--amber);font-size:1.02rem;margin-bottom:4px}
 /* ---------- foto do estoque ---------- */
 .estoque-thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none;background:var(--surface2);cursor:pointer}
 .estoque-thumb-empty{width:56px;height:56px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--ink2);font-size:.68rem;line-height:1.2;text-align:center;background:var(--surface2);flex:none;padding:4px;cursor:pointer;font-weight:700}
@@ -190,11 +218,11 @@ details.sqlbox pre{background:#14201a;color:#cfe8d8;border-radius:10px;padding:1
 @media(max-width:560px){.hist-summary{grid-template-columns:1fr}.hist-table{font-size:.82rem}.hist-table th,.hist-table td{padding:5px 4px}}
 @media print{
   body::before,body::after{display:none !important}
-  #authView,#appView,#concluirBack,#setupBack,#confirmBack,#conferirBack,#histBack,#toast{display:none !important}
-  #reciboBack.open{position:static !important;display:block !important;background:#ffffff !important;padding:0 !important}
-  #reciboBack .modal{box-shadow:none !important;max-width:100% !important;max-height:none !important;overflow:visible !important;border-radius:0 !important;padding:0 !important;background:#ffffff !important}
-  #reciboBack .recibo{border:none !important;border-radius:0 !important}
-  .recibo-actions{display:none !important}
+  #authView,#appView,#concluirBack,#setupBack,#confirmBack,#conferirBack,#histBack,#toast,#atacadoBack,#ajusteBack,#compraConfBack{display:none !important}
+  #reciboBack.open,#relatorioBack.open{position:static !important;display:block !important;background:#ffffff !important;padding:0 !important}
+  #reciboBack .modal,#relatorioBack .modal{box-shadow:none !important;max-width:100% !important;max-height:none !important;overflow:visible !important;border-radius:0 !important;padding:0 !important;background:#ffffff !important}
+  #reciboBack .recibo,#relatorioBack .recibo{border:none !important;border-radius:0 !important}
+  .recibo-actions,.no-print{display:none !important}
   @page{margin:12mm}
 }
 </style>
@@ -284,6 +312,8 @@ details.sqlbox pre{background:#14201a;color:#cfe8d8;border-radius:10px;padding:1
         <div><label>Desconto (R$)</label><input id="cfDescR" type="number" step="0.01" min="0" value="0" /></div>
         <div><label>Desconto (%)</label><input id="cfDescP" type="number" step="0.1" min="0" max="100" value="0" /></div>
       </div>
+      <div style="margin-top:12px"><button class="btn" type="button" id="cfAtacadoBtn" style="width:100%">🏷️ Varejo / Atacado — gerar o desconto do atacado pelo %</button>
+      <p class="hint" style="margin-top:6px">Abre a janela com o preço de varejo, o % e o preço de atacado calculado; aplicar o atacado preenche o desconto da conclusão. (Só para pedidos de um item; em pedidos com carrinho, ajuste o desconto extra nos campos acima.)</p></div>
       <p class="hint" id="cfTotal" style="margin-top:10px"></p>
       <div class="form-actions">
         <button class="btn primary" type="submit">Concluir venda</button>
@@ -328,12 +358,52 @@ details.sqlbox pre{background:#14201a;color:#cfe8d8;border-radius:10px;padding:1
   </div>
 </div>
 
+<!-- varejo / atacado -->
+<div class="modal-back" id="atacadoBack">
+  <div class="modal">
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:6px">
+      <h2 id="atacadoTitle" style="flex:1">Varejo e atacado</h2>
+      <button class="btn small" type="button" id="atacadoClose">✕ Fechar</button>
+    </div>
+    <div id="atacadoContent"></div>
+  </div>
+</div>
+
+<!-- ajustar preço de venda (a partir da compra) -->
+<div class="modal-back" id="ajusteBack">
+  <div class="modal">
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:6px">
+      <h2 style="flex:1">Ajustar preço de venda</h2>
+      <button class="btn small" type="button" id="ajusteClose">✕ Fechar</button>
+    </div>
+    <div id="ajusteContent"></div>
+  </div>
+</div>
+
+<!-- conferir compra -->
+<div class="modal-back" id="compraConfBack">
+  <div class="modal">
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+      <h2 style="flex:1">Conferência da compra</h2>
+      <button class="btn small" type="button" id="compraConfClose">✕ Fechar</button>
+    </div>
+    <div id="compraConfContent"></div>
+  </div>
+</div>
+
+<!-- relatórios (estoque / vendas) -->
+<div class="modal-back" id="relatorioBack">
+  <div class="modal" style="max-width:720px">
+    <div id="relatorioContent"></div>
+  </div>
+</div>
+
 <!-- setup / sql -->
 <div class="modal-back" id="setupBack">
   <div class="modal" style="max-width:680px">
     <h2>Banco de dados da versão pública</h2>
     <p class="hint">As tabelas públicas (uma linha por loja, isoladas pelo login) precisam existir uma única vez no projeto Supabase <code>parfumparfumcloud-sys</code>. Se as abas mostrarem o aviso de configuração, o dono do projeto roda o SQL abaixo uma vez no <b>SQL Editor</b> do Supabase e depois clica em Atualizar. Cada loja continua vendo só os próprios dados, porque as regras (RLS) amarram cada linha ao usuário logado.</p>
-    <p class="hint" style="margin-top:8px"><b>Foto do estoque:</b> esta versão guarda a foto do item na coluna <code>foto</code> de <code>loja_estoque_itens</code>. Quem já tinha criado as tabelas roda o mesmo SQL de novo — ele só adiciona essa coluna (<code>add column if not exists</code>), sem apagar nenhum dado.</p>
+    <p class="hint" style="margin-top:8px"><b>Colunas novas (mesmos campos do app completo):</b> a foto do item fica na coluna <code>foto</code> de <code>loja_estoque_itens</code>, o CPF do cliente na coluna <code>cpf</code> de <code>loja_clientes</code> e a ficha/foto da compra nas colunas <code>detalhes</code> e <code>foto</code> de <code>loja_compras</code>. Quem já tinha criado as tabelas roda o mesmo SQL de novo — ele só adiciona as colunas que faltam (<code>add column if not exists</code>), sem apagar nenhum dado.</p>
     <details class="sqlbox" open><summary style="font-weight:700;cursor:pointer;padding:.4rem 0">SQL de criação — tabelas públicas por loja</summary><pre id="setupSql"></pre></details>
     <div class="form-actions">
       <button class="btn primary" id="copySqlBtn" type="button">Copiar SQL</button>
@@ -489,6 +559,7 @@ create table if not exists public.loja_clientes (
   loja_id uuid not null references public.lojas(id) on delete cascade,
   nome text not null, contato text default '', descricao_compra text default '',
   produto text default '', valor_centavos integer not null default 0,
+  cpf text default '',
   data_compra date, created_at timestamptz not null default now()
 );
 
@@ -537,6 +608,7 @@ create table if not exists public.loja_compras (
   custo_usd_centavos integer not null default 0,
   custo_brl_centavos integer not null default 0,
   codigo_estoque text default '', data date, observacao text default '',
+  detalhes text default '', foto text default '',
   created_at timestamptz not null default now()
 );
 
@@ -571,8 +643,11 @@ create table if not exists public.loja_vendas (
   created_at timestamptz not null default now()
 );
 
--- Foto do item do estoque: para bancos ja criados, adiciona a coluna sem apagar nada.
+-- Colunas novas: para bancos ja criados, adiciona sem apagar nada.
 alter table public.loja_estoque_itens add column if not exists foto text default '';
+alter table public.loja_clientes add column if not exists cpf text default '';
+alter table public.loja_compras add column if not exists detalhes text default '';
+alter table public.loja_compras add column if not exists foto text default '';
 
 create index if not exists idx_pub_clientes_loja on public.loja_clientes(loja_id);
 create index if not exists idx_pub_estoque_loja on public.loja_estoque_itens(loja_id);
@@ -633,7 +708,7 @@ create policy "loja_isolada" on public.loja_vendas for all to authenticated
 var state = { user:null, loja:null, tab:"painel", setupNeeded:false, loadError:"",
   clientes:[], estoque:[], movs:[], caixa:[], crediario:[], compras:[], encomendas:[], vendas:[],
   showForm:{}, search:{} };
-var TABS = [ ["painel","Painel"],["clientes","Clientes"],["estoque","Estoque"],["caixa","Caixa"],["crediario","Crediário"],["compras","Compras"],["encomendas","Encomendas"],["pedidos","Pedidos"],["vendas","Vendas"],["vendidos","Mais vendidos"] ];
+var TABS = [ ["painel","Painel"],["clientes","Clientes"],["estoque","Estoque"],["caixa","Caixa"],["crediario","Crediário"],["pedidos","Pedidos"],["vendas","Vendas"],["externa","Venda Externa"],["compras","Compras"],["encomendas","Encomendas"],["vendidos","Mais vendidos"] ];
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -658,8 +733,107 @@ function statusPill(s){
   var map={pendente:["amber","Pendente"],concluida:["green","Concluída"],entregue:["blue","Entregue"],cancelada:["red","Cancelada"],confirmada:["blue","Confirmada"],chegou:["green","Chegou"]};
   var m=map[s]||["gray",s]; return '<span class="pill '+m[0]+'">'+esc(m[1])+'</span>';
 }
+/* ---------- CPF (mesmo campo do app completo) ---------- */
+/* Guardado só com dígitos; a máscara 000.000.000-00 é só exibição/digitação. */
+function mascaraCpf(v){
+  var d=String(v||"").replace(/\D/g,"").slice(0,11);
+  if(d.length<=3) return d;
+  if(d.length<=6) return d.slice(0,3)+"."+d.slice(3);
+  if(d.length<=9) return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6);
+  return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6,9)+"-"+d.slice(9);
+}
+function fmtCpf(v){ return v ? mascaraCpf(v) : ""; }
+function erroColuna(err, col){
+  var m=((err&&err.message)||"")+" "+((err&&err.code)||"");
+  return new RegExp(col).test(m) && /(does not exist|column|42703|PGRST204)/i.test(m);
+}
+function avisoColunaFaltando(col){
+  toast("Este campo ainda não salvou: rode o SQL atualizado do botão “Banco de dados” uma vez no Supabase (ele só adiciona a coluna "+col+", sem apagar nada) e tente de novo.");
+}
+/* ---------- COTAÇÃO DO DÓLAR DA COMPRA ---------- */
+/* Derivada dos valores já gravados na compra (total R$ ÷ total US$). */
+function fmtCotacao(brlCent, usdCent){
+  if(!usdCent || usdCent<=0 || !brlCent || brlCent<=0) return null;
+  return (brlCent/usdCent).toFixed(2).replace(".",",");
+}
+/* ---------- VAREJO / ATACADO ---------- */
+/* Atacado = varejo − (varejo × % ÷ 100). Padrão geral: 25% para todos
+   os itens. O % pode ser lembrado por código neste aparelho
+   (localStorage, chave pct2); nenhum preço do estoque muda — na venda,
+   o atacado entra como desconto (varejo − atacado) × quantidade. */
+var PCT_ATACADO_PADRAO = 25;
+function pctAtacadoSalvo(codigo){
+  if(!codigo) return null;
+  try{
+    var v=localStorage.getItem("loja-atacado-pct2-"+String(codigo).trim().toLowerCase());
+    if(!v) return null;
+    var n=Number(String(v).replace(",","."));
+    return (isFinite(n)&&n>0&&n<100)?n:null;
+  }catch(e){ return null; }
+}
+function salvarPctAtacado(codigo, pct){
+  if(!codigo || !(pct>0&&pct<100)) return;
+  try{ localStorage.setItem("loja-atacado-pct2-"+String(codigo).trim().toLowerCase(), String(pct)); }catch(e){}
+}
+function calcularAtacadoCent(varejoCent, pct){
+  var p=Math.min(99, Math.max(0, pct||0));
+  return Math.max(0, Math.round((varejoCent||0)*(1-p/100)));
+}
+function pctItemCart(it){ return (it&&it.pct>0&&it.pct<100)?it.pct:0; }
+function finalCartCent(it){ var p=pctItemCart(it); return p?calcularAtacadoCent(it.preco,p):(it.preco||0); }
+/* ---------- FRETE do pedido/venda ---------- */
+function freteDeForm(fd){
+  return { pagador: fd.get("frete_pagador")||"comprador", cep:String(fd.get("frete_cep")||"").trim(),
+    valorC: cents(fd.get("frete_valor")), altura:String(fd.get("frete_altura")||"").trim(),
+    largura:String(fd.get("frete_largura")||"").trim(), comprimento:String(fd.get("frete_comprimento")||"").trim(),
+    peso:String(fd.get("frete_peso")||"").trim() };
+}
+function freteCobradoCent(f){ return (f && f.pagador==="comprador") ? (f.valorC||0) : 0; }
+function notaFrete(f){
+  if(!f) return "";
+  var temDados=!!(f.cep || f.valorC>0 || f.altura || f.largura || f.comprimento || f.peso);
+  if(!temDados && f.pagador==="comprador") return "";
+  var partes=[];
+  if(f.pagador==="isento") partes.push("Frete isento");
+  else if(f.pagador==="loja") partes.push("Frete por conta da loja"+(f.valorC>0?" ("+brl(f.valorC)+")":"")+" — não cobrado do cliente");
+  else partes.push("Frete por conta do comprador"+(f.valorC>0?" ("+brl(f.valorC)+", incluído no total)":""));
+  if(f.cep) partes.push("CEP "+f.cep);
+  if(f.altura||f.largura||f.comprimento) partes.push("Embalagem "+(f.altura||"?")+"×"+(f.largura||"?")+"×"+(f.comprimento||"?")+" cm");
+  if(f.peso) partes.push(f.peso+" kg");
+  return partes.join(" • ");
+}
+function freteCamposHTML(prefix){
+  return '<div class="frete-box"><h4>🚚 Frete (opcional)</h4>'
+  +'<label>Quem paga o frete</label><div class="pagador-group" role="group" aria-label="Quem paga o frete">'
+  +'<button type="button" data-frete-pagador="comprador" class="on">Comprador paga</button>'
+  +'<button type="button" data-frete-pagador="loja">Loja paga</button>'
+  +'<button type="button" data-frete-pagador="isento">Isento de frete</button></div>'
+  +'<input type="hidden" name="frete_pagador" id="'+prefix+'FretePagador" value="comprador" />'
+  +'<div class="form-grid" style="margin-top:10px" id="'+prefix+'FreteValores">'
+  +'<div><label>CEP de destino</label><input name="frete_cep" inputmode="numeric" placeholder="Ex.: 87704-000" /></div>'
+  +'<div><label>Valor do frete (R$)</label><input name="frete_valor" id="'+prefix+'FreteValor" type="number" step="0.01" min="0" value="0" /></div></div>'
+  +'<p class="hint" style="margin-top:6px" id="'+prefix+'FreteHint">O valor entra no total cobrado do cliente, como um item “Frete” do pedido.</p>'
+  +'<label style="margin-top:10px">Embalagem</label><div class="form-grid">'
+  +'<div><label>Altura (cm)</label><input name="frete_altura" inputmode="decimal" placeholder="0" /></div>'
+  +'<div><label>Largura (cm)</label><input name="frete_largura" inputmode="decimal" placeholder="0" /></div>'
+  +'<div><label>Comprimento (cm)</label><input name="frete_comprimento" inputmode="decimal" placeholder="0" /></div>'
+  +'<div><label>Peso (kg)</label><input name="frete_peso" inputmode="decimal" placeholder="0,0" /></div></div></div>';
+}
+/* ---------- VENDA EXTERNA (marcador na observação, sem tabela nova) ---------- */
+var MARCADOR_EXTERNA_RE = /^\[\[externa:([^\]]+)\]\]\s*/;
+function externaVendedora(obs){
+  var m=MARCADOR_EXTERNA_RE.exec(obs||"");
+  if(!m) return "";
+  try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; }
+}
+function ehExterna(v){ return !!externaVendedora(v&&v.observacao); }
+function obsLimpa(obs){
+  return String(obs||"").replace(MARCADOR_EXTERNA_RE,"").replace(/\s*\[cart:[A-Za-z0-9]+\]/g,"").trim();
+}
 /* ---------- FOTO DO ESTOQUE ---------- */
 var _novaFotoData = "";
+var _editFotoData = "";
+var _editFotoRemovida = false;
 var _conferirId = null;
 function fotoValidaArquivo(file){
   if(!file) return "Escolha uma foto.";
@@ -1037,8 +1211,9 @@ async function del(table, id){ if(!(await showConfirm("Excluir este registro?"))
 </script>
 <script>
 /* ================= RENDER ================= */
-function pendentes(){ return state.vendas.filter(function(v){return v.status==="pendente";}); }
-function vendasAtivas(){ return state.vendas.filter(function(v){return v.status==="concluida"||v.status==="entregue";}); }
+function pendentes(){ return state.vendas.filter(function(v){return v.status==="pendente" && !ehExterna(v);}); }
+function vendasAtivas(){ return state.vendas.filter(function(v){return (v.status==="concluida"||v.status==="entregue") && !ehExterna(v);}); }
+function vendasExternasTodas(){ return state.vendas.filter(function(v){return ehExterna(v);}); }
 function saldoCrediario(c){ return (c.valor_total_centavos||0)-(c.valor_pago_centavos||0); }
 
 function renderTabs(){
@@ -1066,12 +1241,12 @@ function banners(){
 function searchBox(key, ph){
   return '<input class="searchbar" type="search" placeholder="'+esc(ph||"Buscar…")+'" value="'+esc(state.search[key]||"")+'" oninput="state.search[\''+key+'\']=this.value;renderListOnly()" />';
 }
-function render(){ renderTabs(); var m=$("main"); var fn={painel:rPainel,clientes:rClientes,estoque:rEstoque,caixa:rCaixa,crediario:rCrediario,compras:rCompras,encomendas:rEncomendas,pedidos:rPedidos,vendas:rVendas,vendidos:rVendidos}[state.tab]; m.innerHTML = banners() + fn(); bindCommon(); var f=$("nomeLojaForm"); if(f){ f.addEventListener("submit", async function(ev){ ev.preventDefault(); var n=$("nomeLojaInput").value.trim(); if(!n) return; var r=await sb.from("lojas").insert({id:state.user.id,nome_loja:n,email:state.user.email||""}); if(r.error){ toast("Erro: "+r.error.message); return; } state.loja={id:state.user.id,nome_loja:n,email:state.user.email||""}; $("storeName").textContent=n; $("storeInitial").textContent=n[0].toUpperCase(); toast("Loja salva!"); render(); }); } }
+function render(){ renderTabs(); var m=$("main"); var fn={painel:rPainel,clientes:rClientes,estoque:rEstoque,caixa:rCaixa,crediario:rCrediario,compras:rCompras,encomendas:rEncomendas,pedidos:rPedidos,vendas:rVendas,externa:rExterna,vendidos:rVendidos}[state.tab]; m.innerHTML = banners() + fn(); bindCommon(); var f=$("nomeLojaForm"); if(f){ f.addEventListener("submit", async function(ev){ ev.preventDefault(); var n=$("nomeLojaInput").value.trim(); if(!n) return; var r=await sb.from("lojas").insert({id:state.user.id,nome_loja:n,email:state.user.email||""}); if(r.error){ toast("Erro: "+r.error.message); return; } state.loja={id:state.user.id,nome_loja:n,email:state.user.email||""}; $("storeName").textContent=n; $("storeInitial").textContent=n[0].toUpperCase(); toast("Loja salva!"); render(); }); } }
 function renderListOnly(){ render(); var sbx=document.querySelector(".searchbar"); if(sbx){ sbx.focus(); try{ sbx.setSelectionRange(sbx.value.length, sbx.value.length); }catch(e){} } }
 function bindCommon(){
   if(typeof bindCobrancaHistoricoButtons==="function") bindCobrancaHistoricoButtons(document);
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){ b.onclick=function(){ state.tab=b.getAttribute("data-goto"); render(); window.scrollTo({top:0}); }; });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-toggle-form]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-toggle-form"); state.showForm[k]=!state.showForm[k]; if(k==="estoque" && !state.showForm[k]) _novaFotoData=""; render(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toggle-form]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-toggle-form"); state.showForm[k]=!state.showForm[k]; if(k==="estoque" && !state.showForm[k]){ _novaFotoData=""; state.editItemId=null; } if(k==="clientes") state.editClienteId=null; render(); }; });
   Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){ b.onclick=async function(){ var p=b.getAttribute("data-del").split(":"); if(await del(p[0], parseInt(p[1],10))){ toast("Excluído."); loadAll(); } }; });
   bindDiscountPairs();
 }
@@ -1133,33 +1308,63 @@ function rPainel(){
     + '<button class="btn" data-goto="clientes">Clientes ('+state.clientes.length+')</button>'
     + '<button class="btn" data-goto="estoque">Estoque ('+state.estoque.length+')</button>'
     + '<button class="btn" data-goto="pedidos">Novo pedido</button>'
+    + '<button class="btn" data-goto="externa">Venda externa</button>'
     + '<button class="btn" data-goto="vendidos">Itens mais vendidos</button></div></section>';
 }
 
 /* ---------- CLIENTES ---------- */
+function clienteFormHTML(c){
+  /* c = cliente sendo editado, ou null para novo */
+  return '<form class="form-panel" id="fCliente"><div class="form-grid">'
+    +'<div><label>Nome *</label><input name="nome" required value="'+esc(c?c.nome:"")+'" /></div>'
+    +'<div><label>Contato (WhatsApp ou e-mail)</label><input name="contato" value="'+esc(c?c.contato:"")+'" /></div>'
+    +'<div><label>CPF (opcional)</label><input name="cpf" id="fClienteCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" value="'+esc(c?fmtCpf(c.cpf):"")+'" /></div>'
+    +'<div><label>Produto</label><input name="produto" value="'+esc(c?c.produto:"")+'" /></div>'
+    +'<div><label>Valor (R$)</label><input name="valor" type="number" step="0.01" min="0" value="'+(c?((c.valor_centavos||0)/100).toFixed(2):"0")+'" /></div>'
+    +'<div><label>Data</label><input name="data" type="date" value="'+(c?(c.data_compra||today()):today())+'" /></div>'
+    +'<div class="wide"><label>Descrição da compra</label><input name="descricao" value="'+esc(c?c.descricao_compra:"")+'" /></div></div>'
+    +'<div class="form-actions"><button class="btn primary" type="submit">'+(c?"Salvar alterações":"Salvar cliente")+'</button><button class="btn" type="button" id="fClienteCancel">Cancelar</button></div></form>';
+}
 function rClientes(){
   var q=(state.search.clientes||"").toLowerCase();
-  var list=state.clientes.filter(function(c){ return !q || (c.nome+" "+(c.contato||"")+" "+(c.produto||"")).toLowerCase().indexOf(q)>=0; });
-  var form = state.showForm.clientes ? '<form class="form-panel" id="fCliente"><div class="form-grid">'
-    +'<div><label>Nome *</label><input name="nome" required /></div>'
-    +'<div><label>Contato (WhatsApp ou e-mail)</label><input name="contato" /></div>'
-    +'<div><label>Produto</label><input name="produto" /></div>'
-    +'<div><label>Valor (R$)</label><input name="valor" type="number" step="0.01" min="0" value="0" /></div>'
-    +'<div><label>Data</label><input name="data" type="date" value="'+today()+'" /></div>'
-    +'<div class="wide"><label>Descrição da compra</label><input name="descricao" /></div></div>'
-    +'<div class="form-actions"><button class="btn primary" type="submit">Salvar cliente</button><button class="btn" type="button" data-toggle-form="clientes">Cancelar</button></div></form>' : "";
+  var qDig=q.replace(/\D/g,"");
+  var list=state.clientes.filter(function(c){ if(!q) return true;
+    if((c.nome+" "+(c.contato||"")+" "+(c.produto||"")).toLowerCase().indexOf(q)>=0) return true;
+    return qDig.length>=3 && String(c.cpf||"").replace(/\D/g,"").indexOf(qDig)>=0; });
+  var editC = state.editClienteId ? state.clientes.filter(function(c){return c.id===state.editClienteId;})[0] : null;
+  var form = editC ? clienteFormHTML(editC) : (state.showForm.clientes ? clienteFormHTML(null) : "");
   var rows = list.length ? '<div class="rows">'+list.map(function(c){
     var dividaC=saldoTotalCliente(c.nome); var nCompras=comprasDoCliente(c.nome).length; var nPags=pagamentosDoCliente(c.nome).length;
     return '<div class="row-card"><div class="top"><span class="title">'+esc(c.nome)+'</span>'+(dividaC>0?'<span class="pill amber">Deve '+brl(dividaC)+'</span>':'<span class="pill green">Sem dívida</span>')+'<span class="val">'+brl(c.valor_centavos)+'</span></div>'
-    +'<div class="meta">'+esc(c.contato||"Sem contato")+(c.produto?" • "+esc(c.produto):"")+(c.data_compra?" • "+fmtDate(c.data_compra):"")+'</div>'
+    +'<div class="meta">'+esc(c.contato||"Sem contato")+(c.cpf?" • CPF "+esc(fmtCpf(c.cpf)):"")+(c.produto?" • "+esc(c.produto):"")+(c.data_compra?" • "+fmtDate(c.data_compra):"")+'</div>'
     +(c.descricao_compra?'<div class="meta">'+esc(c.descricao_compra)+'</div>':"")
     +'<div class="meta">'+nCompras+' compra(s) no histórico • '+nPags+' pagamento(s) registrado(s)</div>'
-    +'<div class="actions"><button class="btn small primary" type="button" data-historico-cliente="'+esc(c.nome)+'">Histórico compras / pagamentos</button>'+cobrancaButtonsHTML(c.nome)+'<button class="btn small danger" data-del="loja_clientes:'+c.id+'">Excluir</button></div></div>';
+    +'<div class="actions"><button class="btn small primary" type="button" data-historico-cliente="'+esc(c.nome)+'">Histórico compras / pagamentos</button>'+cobrancaButtonsHTML(c.nome)+'<button class="btn small" type="button" data-editar-cliente="'+c.id+'">Editar</button><button class="btn small danger" data-del="loja_clientes:'+c.id+'">Excluir</button></div></div>';
   }).join("")+'</div>' : '<div class="empty"><b>Nenhum cliente ainda</b>Cadastre o primeiro cliente da sua loja com o botão acima.</div>';
-  setTimeout(function(){ bindCobrancaHistoricoButtons(document); var f=$("fCliente"); if(f) f.addEventListener("submit", async function(ev){ ev.preventDefault(); var fd=new FormData(f);
-    var row=await ins("loja_clientes",{nome:fd.get("nome"),contato:fd.get("contato")||"",produto:fd.get("produto")||"",descricao_compra:fd.get("descricao")||"",valor_centavos:cents(fd.get("valor")),data_compra:fd.get("data")||null});
-    if(row){ state.showForm.clientes=false; toast("Cliente salvo."); loadAll(); } }); },0);
-  return '<section class="panel"><div class="panel-head"><h2>Clientes</h2>'+searchBox("clientes","Buscar cliente…")+'<div class="sp"></div><button class="btn primary small" data-toggle-form="clientes">+ Novo cliente</button></div>'+form+rows+'</section>';
+  setTimeout(function(){ bindCobrancaHistoricoButtons(document);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-editar-cliente]"),function(b){ b.onclick=function(){ state.editClienteId=parseInt(b.getAttribute("data-editar-cliente"),10); state.showForm.clientes=false; render(); window.scrollTo({top:0}); }; });
+    var fc=$("fClienteCancel"); if(fc) fc.onclick=function(){ state.editClienteId=null; state.showForm.clientes=false; render(); };
+    var cpfInp=$("fClienteCpf"); if(cpfInp) cpfInp.addEventListener("input",function(){ cpfInp.value=mascaraCpf(cpfInp.value); });
+    var f=$("fCliente"); if(f) f.addEventListener("submit", async function(ev){ ev.preventDefault(); var fd=new FormData(f);
+      var cpfDig=String(fd.get("cpf")||"").replace(/\D/g,"");
+      if(cpfDig && cpfDig.length!==11){ toast("CPF incompleto — confira os 11 dígitos ou deixe em branco."); return; }
+      var base={nome:fd.get("nome"),contato:fd.get("contato")||"",produto:fd.get("produto")||"",descricao_compra:fd.get("descricao")||"",valor_centavos:cents(fd.get("valor")),data_compra:fd.get("data")||null};
+      var comCpf=Object.assign({}, base, {cpf:cpfDig});
+      /* salva direto pelo sb para controlar o erro: se a coluna cpf ainda
+         não existe no banco, salva sem ela e avisa do SQL, sem erro cru */
+      async function tentar(payload){
+        if(editC){ var ru=await sb.from("loja_clientes").update(payload).eq("id",editC.id).eq("loja_id",state.user.id); return ru; }
+        var ri=await sb.from("loja_clientes").insert(Object.assign({loja_id:state.user.id}, payload)); return ri;
+      }
+      var r1=await tentar(comCpf);
+      if(r1.error && cpfDig && erroColuna(r1.error,"cpf")){
+        var r2=await tentar(base);
+        if(r2.error){ toast("Erro: "+r2.error.message); return; }
+        state.editClienteId=null; state.showForm.clientes=false; avisoColunaFaltando("cpf"); loadAll(); return;
+      }
+      if(r1.error){ toast("Erro: "+r1.error.message); return; }
+      state.editClienteId=null; state.showForm.clientes=false; toast(editC?"Cliente atualizado.":"Cliente salvo."); loadAll(); }); },0);
+  return '<section class="panel"><div class="panel-head"><h2>Clientes</h2>'+searchBox("clientes","Buscar cliente, contato ou CPF…")+'<div class="sp"></div><button class="btn primary small" data-toggle-form="clientes">+ Novo cliente</button></div>'+form+rows+'</section>';
 }
 
 /* ---------- ESTOQUE ---------- */
@@ -1173,7 +1378,7 @@ function rEstoque(){
     +'<div><label>Nome do produto *</label><input name="nome" required /></div>'
     +'<div><label>Preço de venda (R$)</label><input name="preco" type="number" step="0.01" min="0" value="0" /></div>'
     +'<div><label>Quantidade inicial</label><input name="qtd" type="number" step="1" min="0" value="1" /></div>'
-    +'<div class="wide"><label>Descrição / detalhes</label><input name="descricao" placeholder="Marca, tamanho, notas…" /></div>'
+    +'<div class="wide"><label>Descrição</label><input name="descricao" placeholder="Marca, tamanho…" /></div>'
     +'<div class="wide"><label>Foto do produto</label><input class="foto-input" id="fEstFoto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" /><p class="hint" style="margin-top:6px">JPG, PNG ou WebP, até 5 MB. A foto aparece no item do estoque e na conferência.</p><div id="fEstFotoPreviewWrap">'+(_novaFotoData?'<img class="foto-preview" src="'+_novaFotoData+'" alt="Foto do produto escolhida" /><p class="hint" style="margin-top:6px">Foto pronta — ela será salva junto com o item.</p>':"")+'</div><button class="btn small" type="button" id="fEstFotoRemove"'+(_novaFotoData?"":" hidden")+'>Remover foto</button></div></div>'
     +'<p class="hint" style="margin-top:8px">O código é gerado automaticamente (próximo: <b class="mono">'+nextCode()+'</b>) e controla a entrada e a saída.</p>'
     +'<div class="form-actions"><button class="btn primary" type="submit">Salvar item</button><button class="btn" type="button" data-toggle-form="estoque">Cancelar</button></div></form>' : "";
@@ -1184,11 +1389,24 @@ function rEstoque(){
     +'<div><label>Data</label><input name="data" type="date" value="'+today()+'" /></div>'
     +'<div class="wide"><label>Descrição</label><input name="descricao" placeholder="Compra, venda, ajuste…" /></div></div>'
     +'<div class="form-actions"><button class="btn primary" type="submit">Lançar movimentação</button><button class="btn" type="button" data-toggle-form="mov">Cancelar</button></div></form>' : "";
+  var editItem = state.editItemId ? state.estoque.filter(function(x){return x.id===state.editItemId;})[0] : null;
+  var editForm = editItem ? '<form class="form-panel" id="fEstoqueEdit"><h3 style="font-size:1.02rem;font-weight:800;margin-bottom:10px">Editar item '+esc(editItem.codigo)+'</h3><div class="form-grid">'
+    +'<div><label>Nome do produto *</label><input name="nome" required value="'+esc(editItem.nome)+'" /></div>'
+    +'<div><label>Preço de venda (R$)</label><input name="preco" type="number" step="0.01" min="0" value="'+((editItem.preco_centavos||0)/100).toFixed(2)+'" /></div>'
+    +'<div class="wide"><label>Descrição</label><input name="descricao" value="'+esc(editItem.descricao||"")+'" /></div>'
+    +'<div class="wide"><label>Ficha do produto para conferência (descrição e notas — ex.: notas do Fragrantica)</label><textarea name="detalhes" rows="5" placeholder="Ex.: Notas de saída: …&#10;Notas de coração: …&#10;Notas de fundo: …">'+esc(editItem.detalhes||"")+'</textarea></div>'
+    +'<div class="wide"><label>Foto do produto</label>'+(editItem.foto?'<img class="foto-preview" src="'+editItem.foto+'" alt="Foto atual de '+esc(editItem.nome)+'" />':'<p class="hint">Este item ainda não tem foto enviada.</p>')
+    +'<input class="foto-input" id="fEstEditFoto" type="file" accept="image/jpeg,image/png,image/webp" style="margin-top:8px" /><div id="fEstEditFotoPreviewWrap">'+(_editFotoData?'<img class="foto-preview" src="'+_editFotoData+'" alt="Nova foto escolhida" /><p class="hint" style="margin-top:6px">Nova foto pronta — salva ao tocar em Salvar alterações.</p>':"")+'</div>'
+    +'<div class="form-actions" style="margin-top:8px"><button class="btn small" type="button" id="fEstEditFotoUndo"'+(_editFotoData?"":" hidden")+'>Desfazer nova foto</button>'+(editItem.foto?'<button class="btn small danger" type="button" id="fEstEditFotoRemove">'+(_editFotoRemovida?"Desfazer remoção da foto":"Remover foto atual")+'</button>':"")+'</div>'
+    +'<p class="hint" id="fEstEditFotoAviso" style="margin-top:6px"'+(_editFotoRemovida?"":" hidden")+'>A foto atual será removida ao salvar.</p></div></div>'
+    +'<div class="form-actions"><button class="btn primary" type="submit">Salvar alterações</button><button class="btn" type="button" id="fEstoqueEditCancel">Cancelar</button></div></form>' : "";
   var rows = list.length ? '<div class="rows">'+list.map(function(i){
     var thumb = i.foto ? '<img class="estoque-thumb" src="'+i.foto+'" alt="Foto de '+esc(i.nome)+'" data-conferir="'+i.id+'" />' : '<button class="estoque-thumb-empty" type="button" data-conferir="'+i.id+'" aria-label="Adicionar foto de '+esc(i.nome)+'">Sem<br/>foto</button>';
+    var ps = pctAtacadoSalvo(i.codigo); if(ps===null) ps=PCT_ATACADO_PADRAO;
     return '<div class="row-card"><div class="estoque-head">'+thumb+'<div class="grow"><div class="top"><span class="pill gray mono">cód. '+esc(i.codigo)+'</span><span class="title">'+esc(i.nome)+'</span><button type="button" class="val" data-editar-preco="'+i.id+'" title="Toque para editar o preço" aria-label="Editar preço de '+esc(i.nome)+'">'+brl(i.preco_centavos)+'</button></div>'
-    +'<div class="meta">Em estoque: <b>'+(i.quantidade||0)+' un.</b>'+(i.descricao?" • "+esc(i.descricao):"")+'</div></div></div>'
-    +'<div class="actions"><button class="btn small primary" data-conferir="'+i.id+'">Conferir / Foto</button><button class="btn small" data-mov-rapida="entrada:'+i.codigo+'">+ Entrada</button><button class="btn small" data-mov-rapida="saida:'+i.codigo+'">− Saída</button><button class="btn small danger" data-del="loja_estoque_itens:'+i.id+'">Excluir</button></div></div>';
+    +'<div class="meta">Em estoque: <b>'+(i.quantidade||0)+' un.</b>'+(i.descricao?" • "+esc(i.descricao):"")+'</div>'
+    +'<div class="atacado-line">atacado '+brl(calcularAtacadoCent(i.preco_centavos, ps))+' (−'+String(ps).replace(".",",")+'%)</div></div></div>'
+    +'<div class="actions"><button class="btn small primary" data-conferir="'+i.id+'">Conferir / Foto</button><button class="btn small" type="button" data-atacado-item="'+i.id+'">🏷️ Varejo / Atacado</button><button class="btn small" type="button" data-editar-item="'+i.id+'">Editar</button><button class="btn small" data-mov-rapida="entrada:'+i.codigo+'">+ Entrada</button><button class="btn small" data-mov-rapida="saida:'+i.codigo+'">− Saída</button><button class="btn small danger" data-del="loja_estoque_itens:'+i.id+'">Excluir</button></div></div>';
   }).join("")+'</div>' : '<div class="empty"><b>Estoque vazio</b>Cadastre o primeiro produto — ele recebe um código automático para controlar entrada e saída.</div>';
   var movs = state.movs.slice(0,15);
   var movHtml = movs.length ? '<div class="rows" style="margin-top:12px">'+movs.map(function(m){
@@ -1221,8 +1439,45 @@ function rEstoque(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-mov-rapida]"),function(b){ b.onclick=function(){ var p=b.getAttribute("data-mov-rapida").split(":"); lancarMov(p[1], p[0], 1, today(), p[0]==="entrada"?"Entrada rápida":"Saída rápida"); }; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-conferir]"),function(b){ b.onclick=function(){ abrirConferir(parseInt(b.getAttribute("data-conferir"),10)); }; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-editar-preco]"),function(b){ b.onclick=function(){ editarPrecoInline(b); }; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-atacado-item]"),function(b){ b.onclick=function(){ var it=state.estoque.filter(function(x){return x.id==b.getAttribute("data-atacado-item");})[0]; if(it) abrirAtacadoEstoque(it); }; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-editar-item]"),function(b){ b.onclick=function(){ state.editItemId=parseInt(b.getAttribute("data-editar-item"),10); state.showForm.estoque=false; _editFotoData=""; _editFotoRemovida=false; render(); window.scrollTo({top:0}); }; });
+    var relBtn=$("relEstoqueBtn"); if(relBtn) relBtn.onclick=function(){ abrirRelatorioEstoque(); };
+    var fe=$("fEstoqueEdit");
+    if(fe){
+      var ec=$("fEstoqueEditCancel"); if(ec) ec.onclick=function(){ state.editItemId=null; _editFotoData=""; _editFotoRemovida=false; render(); };
+      var efi=$("fEstEditFoto");
+      if(efi) efi.addEventListener("change", async function(){
+        var file=efi.files&&efi.files[0]; if(!file) return;
+        try{
+          _editFotoData=await processarFoto(file); _editFotoRemovida=false;
+          var w=$("fEstEditFotoPreviewWrap"); if(w) w.innerHTML='<img class="foto-preview" src="'+_editFotoData+'" alt="Nova foto escolhida" /><p class="hint" style="margin-top:6px">Nova foto pronta — salva ao tocar em Salvar alterações.</p>';
+          var u=$("fEstEditFotoUndo"); if(u) u.hidden=false;
+          var r=$("fEstEditFotoRemove"); if(r) r.textContent="Remover foto atual";
+          var a=$("fEstEditFotoAviso"); if(a) a.hidden=true;
+        }
+        catch(e){ toast((e&&e.message)||"Não foi possível usar essa foto."); }
+      });
+      var efu=$("fEstEditFotoUndo"); if(efu) efu.onclick=function(){ _editFotoData=""; var w=$("fEstEditFotoPreviewWrap"); if(w) w.innerHTML=""; efu.hidden=true; };
+      var efr=$("fEstEditFotoRemove"); if(efr) efr.onclick=function(){
+        _editFotoRemovida=!_editFotoRemovida;
+        if(_editFotoRemovida){ _editFotoData=""; var w=$("fEstEditFotoPreviewWrap"); if(w) w.innerHTML=""; var u=$("fEstEditFotoUndo"); if(u) u.hidden=true; }
+        efr.textContent=_editFotoRemovida?"Desfazer remoção da foto":"Remover foto atual";
+        var a=$("fEstEditFotoAviso"); if(a) a.hidden=!_editFotoRemovida;
+      };
+      fe.addEventListener("submit", async function(ev){ ev.preventDefault(); var fd=new FormData(fe);
+        var payload={nome:fd.get("nome"),descricao:fd.get("descricao")||"",detalhes:fd.get("detalhes")||"",preco_centavos:cents(fd.get("preco"))};
+        if(_editFotoData) payload.foto=_editFotoData; else if(_editFotoRemovida) payload.foto="";
+        var r=await sb.from("loja_estoque_itens").update(payload).eq("id",editItem.id).eq("loja_id",state.user.id).select();
+        if(r.error){
+          if(payload.foto!==undefined && erroColuna(r.error,"foto")){ delete payload.foto; var r2=await sb.from("loja_estoque_itens").update(payload).eq("id",editItem.id).eq("loja_id",state.user.id).select(); if(r2.error){ toast("Erro: "+r2.error.message); return; } state.editItemId=null; _editFotoData=""; _editFotoRemovida=false; avisoFotoColuna(); loadAll(); return; }
+          toast("Erro: "+r.error.message); return;
+        }
+        if(!r.data || !r.data.length){ toast("O item não foi encontrado nesta loja. Toque em Atualizar e tente de novo."); return; }
+        state.editItemId=null; _editFotoData=""; _editFotoRemovida=false; toast("Item atualizado."); loadAll();
+      });
+    }
   },0);
-  return '<section class="panel"><div class="panel-head"><h2>Estoque</h2>'+searchBox("estoque","Buscar por nome ou código…")+'<div class="sp"></div><button class="btn small" data-toggle-form="mov">Entrada / Saída</button><button class="btn primary small" data-toggle-form="estoque">+ Novo item</button></div>'+form+movForm+rows+'</section>'
+  return '<section class="panel"><div class="panel-head"><h2>Estoque</h2>'+searchBox("estoque","Buscar por nome ou código…")+'<div class="sp"></div><button class="btn small" type="button" id="relEstoqueBtn">Relatório do estoque — imprimir / enviar</button><button class="btn small" data-toggle-form="mov">Entrada / Saída</button><button class="btn primary small" data-toggle-form="estoque">+ Novo item</button></div>'+form+editForm+movForm+rows+'</section>'
     + '<section class="panel"><div class="panel-head"><h2>Últimas movimentações</h2></div>'+movHtml+'</section>';
 }
 /* Preço editável ao clicar no valor: ao sair da edição (Enter ou perder o
@@ -1276,10 +1531,11 @@ function conferirHTML(item){
   var fotoHtml = item.foto
     ? '<img class="conferir-foto" src="'+item.foto+'" alt="Foto de '+esc(item.nome)+'" />'
     : '<div class="conferir-foto-empty"><b>Sem foto ainda</b>Envie a foto do frasco abaixo para conferir o item exato na hora da venda ou da chegada da compra.</div>';
-  var desc = item.descricao || item.detalhes || "";
+  var ps = pctAtacadoSalvo(item.codigo); if(ps===null) ps=PCT_ATACADO_PADRAO;
   return fotoHtml
-    + '<div style="display:flex;gap:12px;align-items:flex-start;margin-top:14px;flex-wrap:wrap"><div style="flex:1;min-width:180px"><h3 style="font-size:1.25rem;font-weight:800">'+esc(item.nome)+'</h3><div class="meta" style="color:var(--ink2);font-size:.9rem">Código '+esc(item.codigo)+' • '+(item.quantidade||0)+' un. em estoque</div></div><div style="text-align:right"><div style="font-family:Archivo;font-weight:800;font-size:1.2rem">'+brl(item.preco_centavos)+'</div><div class="hint">Preço de venda</div></div></div>'
-    + (desc ? '<div style="margin-top:12px"><b>Descrição e detalhes</b><p style="margin:.35rem 0 0;color:var(--ink2)">'+esc(desc)+'</p></div>' : '<p class="hint" style="margin-top:12px">Sem descrição cadastrada para este item.</p>')
+    + '<div style="display:flex;gap:12px;align-items:flex-start;margin-top:14px;flex-wrap:wrap"><div style="flex:1;min-width:180px"><h3 style="font-size:1.25rem;font-weight:800">'+esc(item.nome)+'</h3><div class="meta" style="color:var(--ink2);font-size:.9rem">Código '+esc(item.codigo)+' • '+(item.quantidade||0)+' un. em estoque'+(item.descricao?" • "+esc(item.descricao):"")+'</div></div><div style="text-align:right"><div style="font-family:Archivo;font-weight:800;font-size:1.2rem">'+brl(item.preco_centavos)+'</div><div class="hint">Preço de venda (varejo)</div><div class="atacado-line">atacado '+brl(calcularAtacadoCent(item.preco_centavos, ps))+' (−'+String(ps).replace(".",",")+'%)</div></div></div>'
+    + '<div style="margin-top:12px"><b>Descrição e notas do produto</b>'+(item.detalhes ? '<p style="margin:.35rem 0 0;color:var(--ink2);white-space:pre-wrap">'+esc(item.detalhes)+'</p>' : '<p class="hint" style="margin:.35rem 0 0">Ficha ainda não preenchida para este item. Toque em <b>Editar</b> no item do estoque e cole aqui a descrição e as notas do perfume (por exemplo, as notas de saída, coração e fundo da página do produto no Fragrantica) para conferir o item exato na hora da venda ou da chegada da compra.</p>')+'</div>'
+    + '<div class="form-actions" style="margin-top:12px"><button class="btn small" type="button" id="conferirAtacadoBtn">🏷️ Varejo / Atacado</button></div>'
     + '<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><b>Foto real do frasco</b><p class="hint" style="margin:.3rem 0 8px">A foto enviada substitui a anterior e aparece no item do estoque. JPG, PNG ou WebP, até 5 MB — ao escolher, ela salva na hora.</p>'
     + '<label for="conferirFotoInput">Enviar / trocar foto</label><input class="foto-input" id="conferirFotoInput" type="file" accept="image/jpeg,image/png,image/webp" />'
     + '<div class="form-actions">'+(item.foto?'<button class="btn danger" type="button" id="conferirFotoRemove">Remover foto</button>':"")+'<button class="btn" type="button" id="conferirFechar2">Fechar</button></div>'
@@ -1311,6 +1567,262 @@ function abrirConferir(id){
     item.foto=""; toast("Foto removida."); render(); abrirConferir(item.id);
   };
   var f2=$("conferirFechar2"); if(f2) f2.onclick=function(){ $("conferirBack").classList.remove("open"); };
+  var ab=$("conferirAtacadoBtn"); if(ab) ab.onclick=function(){ abrirAtacadoEstoque(item); };
+}
+
+/* ---------- JANELA VAREJO / ATACADO ---------- */
+var _atacadoCtx = null;
+function atacadoHTML(ctx){
+  var pct = ctx.pct;
+  var pctValido = pct>0 && pct<100;
+  var atac = calcularAtacadoCent(ctx.varejo, pct);
+  var descUnit = Math.max(0, ctx.varejo-atac);
+  var qtd = Math.max(1, ctx.quantidade||1);
+  var chips=[5,10,15,20,25,30].map(function(p){ return '<button type="button" data-atac-chip="'+p+'" class="'+(pct===p?"on":"")+'">'+p+'%</button>'; }).join("");
+  return '<p style="font-weight:700">'+esc(ctx.nome||"Produto")+'</p>'
+  +'<p class="hint" style="margin-top:2px">Digite o % de desconto do atacado: o preço de atacado é calculado na hora a partir do preço de varejo.</p>'
+  +'<div class="va-grid"><div class="va-box"><small>Preço de varejo (unitário)</small><b>'+brl(ctx.varejo)+'</b>'+(qtd>1?'<div class="hint">'+qtd+' un. = '+brl(ctx.varejo*qtd)+'</div>':"")+'</div>'
+  +'<div class="va-box atac"><small>Preço de atacado (unitário)</small><b>'+brl(atac)+'</b>'+(qtd>1?'<div class="hint">'+qtd+' un. = '+brl(atac*qtd)+'</div>':"")+'</div></div>'
+  +'<div><label>Desconto do atacado (%) *</label><input id="atacadoPct" inputmode="decimal" value="'+String(pct).replace(".",",")+'" /><div class="pct-chips">'+chips+'</div></div>'
+  +'<div class="kv-rows" style="margin-top:12px"><div class="kv"><span>Desconto por unidade</span><b>− '+brl(descUnit)+'</b></div>'
+  +(qtd>1?'<div class="kv"><span>Desconto total ('+qtd+' un.)</span><b>− '+brl(descUnit*qtd)+'</b></div>':"")
+  +'<div class="kv"><span>Fórmula</span><span>'+brl(ctx.varejo)+' − '+(pctValido?pct:0)+'% = '+brl(atac)+'</span></div></div>'
+  +(!pctValido?'<p class="hint" style="color:var(--red);margin-top:8px">Informe um % maior que 0 e menor que 100 para gerar o preço de atacado.</p>':"")
+  +'<p class="hint" id="atacadoMsg" style="margin-top:8px">'+(ctx.onAplicar ? "Aplicar o atacado preenche o desconto desta venda com a diferença entre o varejo e o atacado — o preço de varejo do estoque não muda." : "Esta janela só calcula: o preço de varejo cadastrado no estoque não muda. Na hora da venda, a mesma janela aplica este % como desconto.")+'</p>'
+  +'<div class="form-actions">'
+  +(ctx.onAplicar
+    ? '<button class="btn primary" type="button" id="atacadoAplicar"'+(pctValido&&ctx.varejo>0?"":" disabled")+'>'+esc(ctx.textoAplicar||"Aplicar preço de atacado")+'</button>'
+    : '<button class="btn primary" type="button" id="atacadoSalvarPct"'+(pctValido&&ctx.codigo?"":" disabled")+'>Salvar % deste produto</button>')
+  +'<button class="btn" type="button" id="atacadoFechar2">Fechar</button></div>';
+}
+function abrirAtacado(ctx){
+  var salvo = ctx.pctInicial!=null&&ctx.pctInicial>0 ? ctx.pctInicial : pctAtacadoSalvo(ctx.codigo);
+  ctx.pct = (salvo!=null&&salvo>0&&salvo<100) ? salvo : PCT_ATACADO_PADRAO;
+  _atacadoCtx=ctx;
+  $("atacadoTitle").textContent="Varejo e atacado"+(ctx.codigo?" — Cód. "+ctx.codigo:"");
+  $("atacadoContent").innerHTML=atacadoHTML(ctx);
+  $("atacadoBack").classList.add("open");
+  bindAtacado();
+}
+function bindAtacado(){
+  var ctx=_atacadoCtx; if(!ctx) return;
+  var inp=$("atacadoPct");
+  if(inp) inp.oninput=function(){
+    var n=parseFloat(String(inp.value).replace(",","."));
+    ctx.pct=isFinite(n)?n:0;
+    $("atacadoContent").innerHTML=atacadoHTML(ctx); bindAtacado();
+    var i2=$("atacadoPct"); if(i2){ i2.focus(); try{ i2.setSelectionRange(i2.value.length,i2.value.length); }catch(e){} }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-atac-chip]"),function(b){ b.onclick=function(){ ctx.pct=parseFloat(b.getAttribute("data-atac-chip"))||0; $("atacadoContent").innerHTML=atacadoHTML(ctx); bindAtacado(); }; });
+  var f2=$("atacadoFechar2"); if(f2) f2.onclick=function(){ $("atacadoBack").classList.remove("open"); };
+  var sv=$("atacadoSalvarPct"); if(sv) sv.onclick=function(){
+    salvarPctAtacado(ctx.codigo, ctx.pct);
+    var m=$("atacadoMsg"); if(m) m.innerHTML="✓ Desconto de atacado de "+String(ctx.pct).replace(".",",")+"% lembrado para o código "+esc(ctx.codigo)+" neste aparelho.";
+    render();
+  };
+  var ap=$("atacadoAplicar"); if(ap) ap.onclick=function(){
+    salvarPctAtacado(ctx.codigo, ctx.pct);
+    var atac=calcularAtacadoCent(ctx.varejo, ctx.pct);
+    $("atacadoBack").classList.remove("open");
+    if(ctx.onAplicar) ctx.onAplicar(atac, ctx.pct);
+  };
+}
+function abrirAtacadoEstoque(item){
+  abrirAtacado({ nome:item.nome, codigo:item.codigo, varejo:item.preco_centavos||0, quantidade:1, onAplicar:null });
+}
+if($("atacadoClose")) $("atacadoClose").onclick=function(){ $("atacadoBack").classList.remove("open"); };
+
+/* ---------- RELATÓRIOS (imprimir / WhatsApp / e-mail) ---------- */
+function botoesRelatorioHTML(texto, assunto){
+  var wa="https://wa.me/?text="+encodeURIComponent(texto);
+  var mail="mailto:?subject="+encodeURIComponent(assunto)+"&body="+encodeURIComponent(texto);
+  return '<div class="form-actions no-print" style="margin-top:14px"><button class="btn primary" type="button" id="relPrintBtn">Imprimir</button>'
+  +'<a class="btn" target="_blank" rel="noopener" href="'+wa+'">Enviar por WhatsApp</a>'
+  +'<a class="btn" href="'+mail+'">Enviar por e-mail</a>'
+  +'<button class="btn" type="button" id="relCloseBtn">Fechar</button></div>'
+  +'<p class="hint no-print" style="margin-top:8px">Imprimir abre a impressão do navegador e sai só o relatório. No WhatsApp e no e-mail você escolhe para quem enviar — o texto do relatório já vai preenchido.</p>';
+}
+function bindRelatorioButtons(){
+  var p=$("relPrintBtn"); if(p) p.onclick=function(){ try{ window.print(); }catch(e){ toast("Não foi possível abrir a impressão neste navegador."); } };
+  var c=$("relCloseBtn"); if(c) c.onclick=function(){ $("relatorioBack").classList.remove("open"); };
+}
+function abrirRelatorioEstoque(){
+  var q=(state.search.estoque||"").toLowerCase();
+  var itens=state.estoque.filter(function(i){ return !q || (i.codigo+" "+i.nome).toLowerCase().indexOf(q)>=0; });
+  var loja=state.loja?state.loja.nome_loja:"Minha loja";
+  var totUn=itens.reduce(function(s,i){return s+(i.quantidade||0);},0);
+  var totVal=itens.reduce(function(s,i){return s+(i.preco_centavos||0)*(i.quantidade||0);},0);
+  var texto=["*Relatório de estoque — "+loja+"*","Data: "+fmtDate(today()),
+    "Itens: "+itens.length+" • Unidades: "+totUn+" • Valor total em estoque (preço de venda): "+brl(totVal),"",
+    ].concat(itens.map(function(i){ return i.codigo+" — "+i.nome+" — "+(i.quantidade||0)+" un. × "+brl(i.preco_centavos)+" = "+brl((i.preco_centavos||0)*(i.quantidade||0)); })).join("\n");
+  var h='<div class="recibo"><div class="recibo-head"><div class="r-loja">'+esc(loja)+'</div><div class="r-title">RELATÓRIO DE ESTOQUE</div><div class="r-sub">'+fmtDate(today())+(q?' • lista filtrada pela busca atual':"")+'</div></div>'
+  +'<table class="rel-table"><thead><tr><th>Cód.</th><th>Produto</th><th class="r">Preço venda</th><th class="r">Qtd</th><th class="r">Subtotal</th></tr></thead><tbody>'
+  +itens.map(function(i){ return '<tr><td class="mono">'+esc(i.codigo)+'</td><td>'+esc(i.nome)+'</td><td class="r">'+brl(i.preco_centavos)+'</td><td class="r">'+(i.quantidade||0)+'</td><td class="r"><b>'+brl((i.preco_centavos||0)*(i.quantidade||0))+'</b></td></tr>'; }).join("")
+  +'</tbody><tfoot><tr><td colspan="3" style="font-weight:800;padding-top:8px">Total — '+itens.length+' itens</td><td class="r" style="font-weight:800;padding-top:8px">'+totUn+' un.</td><td class="r" style="font-weight:800;padding-top:8px">'+brl(totVal)+'</td></tr></tfoot></table>'
+  +'<div class="recibo-foot">Valor total em estoque calculado pelo preço de venda de cada item.</div></div>'
+  +botoesRelatorioHTML(texto, "Relatório de estoque — "+loja);
+  $("relatorioContent").innerHTML=h;
+  $("relatorioBack").classList.add("open");
+  bindRelatorioButtons();
+}
+var _relV={de:"",ate:""};
+function abrirRelatorioVendas(){
+  if(!_relV.de){ var t=today(); _relV.de=t.slice(0,8)+"01"; _relV.ate=t; }
+  desenharRelatorioVendas();
+  $("relatorioBack").classList.add("open");
+}
+function desenharRelatorioVendas(){
+  var de=_relV.de, ate=_relV.ate;
+  var loja=state.loja?state.loja.nome_loja:"Minha loja";
+  var vendas=vendasAtivas().filter(function(v){ var d=(v.data_venda||"").slice(0,10); return (!de||d>=de)&&(!ate||d<=ate); })
+    .sort(function(a,b){ return String(a.data_venda||"").localeCompare(String(b.data_venda||"")) || (a.id-b.id); });
+  /* agrupa por dia somando os itens do mesmo carrinho como uma venda só na contagem de linhas, igual à lista */
+  var porDia={};
+  vendas.forEach(function(v){ var d=(v.data_venda||"").slice(0,10)||"—"; (porDia[d]=porDia[d]||[]).push(v); });
+  var dias=Object.keys(porDia).sort();
+  var tot=vendas.reduce(function(s,v){return s+(v.valor_total_centavos||0);},0);
+  var pago=vendas.reduce(function(s,v){return s+(v.valor_pago_centavos||0);},0);
+  var un=vendas.reduce(function(s,v){return s+(v.quantidade||0);},0);
+  var desc=vendas.reduce(function(s,v){return s+(v.desconto_centavos||0);},0);
+  var periodo=(de?fmtDate(de):"início")+" a "+(ate?fmtDate(ate):"hoje");
+  var linhas=["*Relatório de vendas — "+loja+"*","Período: "+periodo,
+    "Vendas: "+vendas.length+" • Unidades: "+un+" • Total vendido: "+brl(tot)];
+  if(desc>0) linhas.push("Descontos dados: "+brl(desc));
+  linhas.push("Recebido: "+brl(pago)+(tot-pago>0?" • A receber: "+brl(tot-pago):""));
+  dias.forEach(function(d){
+    var lista=porDia[d]; var sub=lista.reduce(function(s,v){return s+(v.valor_total_centavos||0);},0);
+    linhas.push("", "*"+fmtDate(d)+"* — "+lista.length+" venda(s) — "+brl(sub));
+    lista.forEach(function(v){ linhas.push("• "+v.cliente_nome+" — "+(v.quantidade||1)+"x "+v.produto_descricao+" — "+brl(v.valor_total_centavos)+" ("+formaLabel(v.forma_pagamento)+")"); });
+  });
+  var texto=linhas.join("\n");
+  var h='<div class="no-print" style="margin-bottom:12px"><h2 style="font-size:1.25rem;font-weight:800">Relatório de vendas — por dia e período</h2>'
+  +'<p class="hint" style="margin-top:4px">Escolha o período: o relatório lista as vendas concluídas e entregues dia a dia, com os totais. Pedidos ainda não concluídos, vendas canceladas e vendas externas não entram.</p>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px"><div><label>De</label><input type="date" id="relDe" value="'+esc(de)+'" /></div><div><label>Até</label><input type="date" id="relAte" value="'+esc(ate)+'" /></div>'
+  +'<button class="btn small" type="button" id="relHoje">Hoje</button><button class="btn small" type="button" id="relMes">Este mês</button><button class="btn small" type="button" id="relTudo">Tudo</button></div></div>'
+  +'<div class="recibo"><div class="recibo-head"><div class="r-loja">'+esc(loja)+'</div><div class="r-title">RELATÓRIO DE VENDAS</div><div class="r-sub">'+esc(periodo)+'</div></div>'
+  +'<div class="hist-summary"><div><small>Vendas</small><b>'+vendas.length+'</b></div><div><small>Unidades</small><b>'+un+'</b></div><div><small>Total vendido</small><b>'+brl(tot)+'</b></div></div>'
+  +'<div class="hist-summary"><div><small>Recebido</small><b>'+brl(pago)+'</b></div>'+(desc>0?'<div><small>Descontos</small><b>'+brl(desc)+'</b></div>':"")+(tot-pago>0?'<div><small>A receber</small><b>'+brl(tot-pago)+'</b></div>':"")+'</div>';
+  if(!vendas.length) h+='<p style="text-align:center;color:#4c5a51;margin-top:14px">Nenhuma venda concluída ou entregue neste período.</p>';
+  dias.forEach(function(d){
+    var lista=porDia[d]; var sub=lista.reduce(function(s,v){return s+(v.valor_total_centavos||0);},0);
+    h+='<div class="rel-day"><span>'+fmtDate(d)+'</span><span>'+lista.length+' venda(s) • '+brl(sub)+'</span></div>';
+    h+=lista.map(function(v){ return '<div class="recibo-row"><span class="k" style="color:#17211b">'+esc(v.cliente_nome)+' — '+(v.quantidade||1)+'x '+esc(v.produto_descricao)+(v.codigo_estoque?' (cód. '+esc(v.codigo_estoque)+')':"")+' <span style="color:#4c5a51">• '+esc(formaLabel(v.forma_pagamento))+'</span></span><span class="v">'+brl(v.valor_total_centavos)+'</span></div>'; }).join("");
+  });
+  h+='<div class="recibo-foot">Relatório gerado em '+fmtDate(today())+' • Vendas concluídas e entregues.</div></div>'
+  +botoesRelatorioHTML(texto, "Relatório de vendas "+periodo+" — "+loja);
+  $("relatorioContent").innerHTML=h;
+  bindRelatorioButtons();
+  var dI=$("relDe"), aI=$("relAte");
+  if(dI) dI.onchange=function(){ _relV.de=dI.value; desenharRelatorioVendas(); };
+  if(aI) aI.onchange=function(){ _relV.ate=aI.value; desenharRelatorioVendas(); };
+  var hj=$("relHoje"); if(hj) hj.onclick=function(){ _relV.de=today(); _relV.ate=today(); desenharRelatorioVendas(); };
+  var ms=$("relMes"); if(ms) ms.onclick=function(){ var t=today(); _relV.de=t.slice(0,8)+"01"; _relV.ate=t; desenharRelatorioVendas(); };
+  var td=$("relTudo"); if(td) td.onclick=function(){ _relV.de=""; _relV.ate=""; desenharRelatorioVendas(); };
+}
+
+/* ---------- COMPRAS: CONFERIR + AJUSTAR PREÇO DE VENDA ---------- */
+var _compraConfId=null;
+function compraFotoHTML(c){
+  var item = c.codigo_estoque ? state.estoque.filter(function(i){return i.codigo===c.codigo_estoque;})[0] : null;
+  var foto = c.foto || (item ? item.foto : "");
+  return foto
+    ? '<img class="conferir-foto" src="'+foto+'" alt="Foto de '+esc(c.descricao)+'" />'
+    : '<div class="conferir-foto-empty"><b>Sem foto ainda</b>Envie a foto do frasco abaixo para conferir se o produto que chegou é exatamente este.</div>';
+}
+function abrirConferirCompra(id){
+  var c=state.compras.filter(function(x){return x.id===id;})[0]; if(!c) return;
+  _compraConfId=id;
+  var cot=fmtCotacao(c.custo_brl_centavos, c.custo_usd_centavos);
+  var h=compraFotoHTML(c)
+  +'<div style="margin-top:14px"><h3 style="font-size:1.25rem;font-weight:800">'+esc(c.descricao)+'</h3>'
+  +'<div class="meta" style="color:var(--ink2);font-size:.9rem">'+(c.quantidade||1)+'x'+(c.codigo_estoque?' • Código no estoque: '+esc(c.codigo_estoque):"")+(c.observacao?" • "+esc(c.observacao):"")+'</div>'
+  +'<p style="margin-top:8px">Data da compra: <b>'+fmtDate(c.data)+'</b></p>'
+  +'<p>Valor de compra: <b>'+brl(c.custo_brl_centavos)+'</b> <span style="color:var(--ink2)">('+usd(c.custo_usd_centavos)+')</span></p>'
+  +(cot?'<p>Cotação do dólar do dia da compra: <b>US$ 1 = R$ '+cot+'</b></p>':"")+'</div>'
+  +'<div style="margin-top:12px"><b>Descrição e notas do produto</b>'+(c.detalhes?'<p style="margin:.35rem 0 0;color:var(--ink2);white-space:pre-wrap">'+esc(c.detalhes)+'</p>':'<p class="hint" style="margin:.35rem 0 0">Ficha ainda não preenchida para esta compra. Ela pode ser preenchida no formulário de nova compra, no campo “Ficha do produto”.</p>')+'</div>'
+  +'<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><b>Foto real do frasco</b><p class="hint" style="margin:.3rem 0 8px">A foto enviada substitui a anterior. JPG, PNG ou WebP, até 5 MB — ao escolher, ela salva na hora.</p>'
+  +'<label for="compraConfFotoInput">Enviar / trocar foto</label><input class="foto-input" id="compraConfFotoInput" type="file" accept="image/jpeg,image/png,image/webp" />'
+  +'<div class="form-actions">'+(c.foto?'<button class="btn danger" type="button" id="compraConfFotoRemove">Remover foto</button>':"")+'<button class="btn" type="button" id="compraConfFechar2">Fechar</button></div>'
+  +'<p class="hint" style="margin-top:8px">Confira se o frasco que chegou é exatamente este produto antes de dar entrada no estoque.</p></div>';
+  $("compraConfContent").innerHTML=h;
+  $("compraConfBack").classList.add("open");
+  var inp=$("compraConfFotoInput");
+  if(inp) inp.addEventListener("change", async function(){
+    var file=inp.files&&inp.files[0]; if(!file) return;
+    try{
+      var dataUrl=await processarFoto(file);
+      var r=await sb.from("loja_compras").update({foto:dataUrl}).eq("id",c.id).eq("loja_id",state.user.id);
+      if(r.error){ if(erroColuna(r.error,"foto")) avisoColunaFaltando("foto da compra"); else toast("Erro: "+r.error.message); return; }
+      c.foto=dataUrl; toast("Foto salva nesta compra."); render(); abrirConferirCompra(c.id);
+    }catch(e){ toast((e&&e.message)||"Não foi possível usar essa foto."); }
+  });
+  var rem=$("compraConfFotoRemove");
+  if(rem) rem.onclick=async function(){
+    if(!(await showConfirm("Remover a foto desta compra?"))) return;
+    var ok=await upd("loja_compras", c.id, {foto:""});
+    if(!ok) return;
+    c.foto=""; toast("Foto removida."); render(); abrirConferirCompra(c.id);
+  };
+  var f2=$("compraConfFechar2"); if(f2) f2.onclick=function(){ $("compraConfBack").classList.remove("open"); };
+}
+if($("compraConfClose")) $("compraConfClose").onclick=function(){ $("compraConfBack").classList.remove("open"); };
+if($("ajusteClose")) $("ajusteClose").onclick=function(){ $("ajusteBack").classList.remove("open"); };
+
+var _ajusteCompra=null;
+function abrirAjustarPreco(compraId){
+  var c=state.compras.filter(function(x){return x.id===compraId;})[0]; if(!c) return;
+  _ajusteCompra=c;
+  desenharAjuste(c.codigo_estoque||"", null, null);
+  $("ajusteBack").classList.add("open");
+}
+function desenharAjuste(codigo, precoStr, pctStr){
+  var c=_ajusteCompra; if(!c) return;
+  var cot=fmtCotacao(c.custo_brl_centavos, c.custo_usd_centavos);
+  var custoUnit=(c.quantidade||1)>0 ? Math.round((c.custo_brl_centavos||0)/(c.quantidade||1)) : (c.custo_brl_centavos||0);
+  var item=codigo ? state.estoque.filter(function(i){return String(i.codigo)===String(codigo).trim();})[0] : null;
+  var precoAtual=item?(item.preco_centavos||0):null;
+  var precoCent = precoStr!=null ? cents(precoStr) : precoAtual;
+  var pctDerivado = (precoAtual&&precoAtual>0&&precoCent!=null) ? ((precoCent-precoAtual)/precoAtual*100) : 0;
+  var pctDisplay = pctStr!=null ? pctStr : (precoAtual!=null ? (Math.round(pctDerivado*10)/10).toFixed(1).replace(".",",") : "");
+  var margem = (precoCent!=null&&custoUnit>0) ? ((precoCent-custoUnit)/custoUnit*100) : null;
+  var h='<div class="va-box" style="margin-bottom:12px"><b style="font-size:1rem">'+esc(c.descricao)+'</b>'
+  +'<div class="hint" style="margin-top:4px">Data da compra: '+fmtDate(c.data)+' • Valor de compra: '+brl(c.custo_brl_centavos)+' ('+usd(c.custo_usd_centavos)+')</div>'
+  +(cot?'<div class="hint">Cotação do dólar do dia da compra: US$ 1 = R$ '+cot+'</div>':"")
+  +'<div class="hint">Quantidade: '+(c.quantidade||1)+' un. • Custo por unidade: '+brl(custoUnit)+'</div></div>'
+  +'<form id="fAjuste"><div class="form-grid">'
+  +'<div class="wide"><label>Código do item no estoque *</label><input id="ajCodigo" value="'+esc(codigo||"")+'" placeholder="Ex.: 2639" />'
+  +(codigo&&String(codigo).trim().length>=1 ? (item ? '<p class="hint" style="margin-top:6px">'+esc(item.nome)+' — preço de venda atual: <b>'+brl(precoAtual)+'</b> • '+(item.quantidade||0)+' un. em estoque</p>' : '<p class="hint" style="margin-top:6px;color:var(--red)">Código '+esc(codigo)+' não encontrado no estoque.</p>') : '<p class="hint" style="margin-top:6px">Digite o código do item desta compra no estoque para ver e ajustar o preço de venda dele.</p>')+'</div>'
+  +'<div><label>Novo preço de venda (R$)</label><input id="ajPreco" type="number" step="0.01" min="0" value="'+(precoCent!=null?(precoCent/100).toFixed(2):"")+'" /></div>'
+  +'<div><label>Ajuste sobre o preço atual (%)</label><input id="ajPct" inputmode="decimal" placeholder="Ex.: 10 ou -5" value="'+esc(pctDisplay)+'" /></div></div>'
+  +'<p class="hint" style="margin-top:8px">Preencha o valor em R$ ou a porcentagem — um campo calcula o outro a partir do preço de venda atual do item no estoque. O preço gravado é o preço de venda do item na aba Estoque.</p>'
+  +(margem!=null&&precoCent!=null?'<p style="margin-top:8px">Novo preço: <b>'+brl(precoCent)+'</b> • Margem sobre o custo desta compra: <b>'+(Math.round(margem*10)/10).toFixed(1).replace(".",",")+'%</b></p>':"")
+  +'<p class="hint" id="ajMsg" style="margin-top:8px"></p>'
+  +'<div class="form-actions"><button class="btn primary" type="submit"'+(item?"":" disabled")+'>Salvar novo preço</button><button class="btn" type="button" id="ajCancel">Cancelar</button></div></form>';
+  $("ajusteContent").innerHTML=h;
+  var codI=$("ajCodigo"), prI=$("ajPreco"), pcI=$("ajPct");
+  if(codI) codI.oninput=function(){ desenharAjuste(codI.value, null, null); var n=$("ajCodigo"); if(n){ n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} } };
+  if(prI) prI.oninput=function(){ desenharAjuste(codI?codI.value:"", prI.value, null); var n=$("ajPreco"); if(n){ n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} } };
+  if(pcI) pcI.oninput=function(){
+    var p=parseFloat(String(pcI.value).replace(",","."));
+    var novo=null;
+    if(isFinite(p)&&precoAtual) novo=((Math.round(precoAtual*(1+p/100)))/100).toFixed(2);
+    desenharAjuste(codI?codI.value:"", novo, pcI.value);
+    var n=$("ajPct"); if(n){ n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} }
+  };
+  var canc=$("ajCancel"); if(canc) canc.onclick=function(){ $("ajusteBack").classList.remove("open"); };
+  var f=$("fAjuste");
+  if(f) f.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    if(!item){ toast("Informe um código de estoque válido para ajustar o preço."); return; }
+    var novoPreco=cents($("ajPreco").value);
+    if(!novoPreco||novoPreco<=0){ toast("Informe o novo preço de venda."); return; }
+    var okP=await upd("loja_estoque_itens", item.id, {preco_centavos:novoPreco});
+    if(!okP) return;
+    if(String(c.codigo_estoque||"")!==String(item.codigo)) await upd("loja_compras", c.id, {codigo_estoque:item.codigo});
+    var msg=$("ajMsg"); if(msg) msg.innerHTML="✓ Preço de venda de "+esc(item.nome)+" (cód. "+esc(item.codigo)+") ajustado: "+brl(precoAtual)+" → "+brl(novoPreco);
+    toast("Preço de venda ajustado.");
+    setTimeout(function(){ $("ajusteBack").classList.remove("open"); loadAll(); }, 1200);
+  });
 }
 
 /* ---------- CAIXA ---------- */
@@ -1393,29 +1905,67 @@ async function pagarCrediario(c, fd){
 }
 
 /* ---------- COMPRAS ---------- */
+function alertasReposicao(){
+  return state.estoque.filter(function(i){return (i.quantidade||0)<=0;}).map(function(i){
+    var ult=null;
+    state.movs.forEach(function(m){ if(m.codigo===i.codigo && m.tipo==="saida" && (!ult || String(m.created_at||"")>String(ult.created_at||""))) ult=m; });
+    return { item:i, ultima:ult };
+  });
+}
 function rCompras(){
   var tUsd=state.compras.reduce(function(s,c){return s+(c.custo_usd_centavos||0);},0);
   var tBrl=state.compras.reduce(function(s,c){return s+(c.custo_brl_centavos||0);},0);
+  var tUn=state.compras.reduce(function(s,c){return s+(c.quantidade||0);},0);
+  var alertas=alertasReposicao();
+  var repoHtml = alertas.length ? '<div class="alert-repo"><h3>⚠️ Alerta de reposição</h3><p class="hint">Estes itens estão com o estoque zerado — precisam ser comprados de novo. O alerta sai da lista quando o item volta a ter unidades no estoque.</p><div class="rows" style="margin-top:10px">'
+    + alertas.map(function(a){
+      return '<div class="row-card"><div class="top"><span class="pill gray mono">cód. '+esc(a.item.codigo)+'</span><span class="title">'+esc(a.item.nome)+'</span><span class="val" style="color:var(--red)">0 un.</span></div>'
+      +'<div class="meta">'+(a.ultima? esc(a.ultima.descricao||"Última saída")+' • '+fmtDate(a.ultima.data) : "Estoque zerado")+'</div></div>';
+    }).join("")+'</div></div>' : "";
   var form = state.showForm.compras ? '<form class="form-panel" id="fCompra"><div class="form-grid">'
     +'<div class="wide"><label>Descrição *</label><input name="descricao" required /></div>'
     +'<div><label>Quantidade</label><input name="qtd" type="number" step="1" min="1" value="1" /></div>'
-    +'<div><label>Custo total US$</label><input name="usd" type="number" step="0.01" min="0" value="0" /></div>'
-    +'<div><label>Custo total R$</label><input name="brl" type="number" step="0.01" min="0" value="0" /></div>'
-    +'<div><label>Cód. estoque</label><input name="codigo" /></div>'
+    +'<div><label>Custo total US$</label><input name="usd" id="fCompraUsd" type="number" step="0.01" min="0" value="0" /></div>'
+    +'<div><label>Custo total R$</label><input name="brl" id="fCompraBrl" type="number" step="0.01" min="0" value="0" /></div>'
+    +'<div><label>Cód. estoque</label><input name="codigo" placeholder="Liga a foto/ficha do item" /></div>'
     +'<div><label>Data</label><input name="data" type="date" value="'+today()+'" /></div>'
-    +'<div class="wide"><label>Observação</label><input name="obs" /></div></div>'
+    +'<div class="wide"><label>Observação</label><input name="obs" /></div>'
+    +'<div class="wide"><label>Ficha do produto para conferência (descrição e notas)</label><textarea name="detalhes" rows="3"></textarea></div></div>'
+    +'<p class="hint" id="fCompraCotacao" style="margin-top:8px"></p>'
     +'<div class="form-actions"><button class="btn primary" type="submit">Salvar compra</button><button class="btn" type="button" data-toggle-form="compras">Cancelar</button></div></form>' : "";
   var rows = state.compras.length ? '<div class="rows">'+state.compras.map(function(c){
-    return '<div class="row-card"><div class="top"><span class="title">'+esc(c.descricao)+'</span><span class="val">'+brl(c.custo_brl_centavos)+'</span></div>'
-    +'<div class="meta">'+(c.quantidade||1)+' un. • '+usd(c.custo_usd_centavos)+(c.codigo_estoque?' • cód. <span class="mono">'+esc(c.codigo_estoque)+'</span>':"")+' • '+fmtDate(c.data)+'</div>'
-    +(c.observacao?'<div class="meta">'+esc(c.observacao)+'</div>':"")
-    +'<div class="actions"><button class="btn small danger" data-del="loja_compras:'+c.id+'">Excluir</button></div></div>';
+    var cot=fmtCotacao(c.custo_brl_centavos, c.custo_usd_centavos);
+    var itemC = c.codigo_estoque ? state.estoque.filter(function(i){return i.codigo===c.codigo_estoque;})[0] : null;
+    var fotoC = c.foto || (itemC?itemC.foto:"");
+    var thumbC = fotoC ? '<img class="estoque-thumb" src="'+fotoC+'" alt="Foto de '+esc(c.descricao)+'" data-conferir-compra="'+c.id+'" />' : '<button class="estoque-thumb-empty" type="button" data-conferir-compra="'+c.id+'" aria-label="Conferir compra '+esc(c.descricao)+'">Con-<br/>ferir</button>';
+    return '<div class="row-card"><div class="estoque-head">'+thumbC+'<div class="grow"><div class="top"><span class="title">'+esc(c.descricao)+'</span><span class="val">'+brl(c.custo_brl_centavos)+'</span></div>'
+    +'<div class="meta">'+(c.quantidade||1)+' un. • '+usd(c.custo_usd_centavos)+(cot?' • Dólar do dia: R$ '+cot:"")+(c.codigo_estoque?' • cód. <span class="mono">'+esc(c.codigo_estoque)+'</span>':"")+' • Compra: '+fmtDate(c.data)+'</div>'
+    +(c.observacao?'<div class="meta">'+esc(c.observacao)+'</div>':"")+'</div></div>'
+    +'<div class="actions"><button class="btn small primary" type="button" data-conferir-compra="'+c.id+'">🔍 Conferir</button><button class="btn small" type="button" data-ajustar-preco="'+c.id+'">💲 Ajustar preço de venda</button><button class="btn small danger" data-del="loja_compras:'+c.id+'">Excluir</button></div></div>';
   }).join("")+'</div>' : '<div class="empty"><b>Nenhuma compra ainda</b>Registre as compras da loja para acompanhar custos em US$ e R$.</div>';
-  setTimeout(function(){ var f=$("fCompra"); if(f) f.addEventListener("submit", async function(ev){ ev.preventDefault(); var fd=new FormData(f);
-    var row=await ins("loja_compras",{descricao:fd.get("descricao"),quantidade:parseInt(fd.get("qtd"),10)||1,custo_usd_centavos:cents(fd.get("usd")),custo_brl_centavos:cents(fd.get("brl")),codigo_estoque:fd.get("codigo")||"",data:fd.get("data")||null,observacao:fd.get("obs")||""});
-    if(row){ state.showForm.compras=false; toast("Compra salva."); loadAll(); } }); },0);
-  return '<section class="panel"><div class="panel-head"><h2>Compras</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="compras">+ Nova compra</button></div>'
-    +'<p class="hint" style="margin-bottom:12px">Total: <b>'+brl(tBrl)+'</b> • '+usd(tUsd)+'</p>'+form+rows+'</section>';
+  setTimeout(function(){
+    var f=$("fCompra");
+    if(f){
+      var cu=$("fCompraUsd"), cb=$("fCompraBrl"), ch=$("fCompraCotacao");
+      function cotHint(){ if(!ch) return; var cot=fmtCotacao(cents(cb?cb.value:0), cents(cu?cu.value:0)); ch.textContent = cot ? "Cotação do dólar nesta compra: US$ 1 = R$ "+cot+" (calculada dos valores em US$ e R$)" : ""; }
+      if(cu) cu.addEventListener("input",cotHint); if(cb) cb.addEventListener("input",cotHint); cotHint();
+      f.addEventListener("submit", async function(ev){ ev.preventDefault(); var fd=new FormData(f);
+        var base={descricao:fd.get("descricao"),quantidade:parseInt(fd.get("qtd"),10)||1,custo_usd_centavos:cents(fd.get("usd")),custo_brl_centavos:cents(fd.get("brl")),codigo_estoque:fd.get("codigo")||"",data:fd.get("data")||null,observacao:fd.get("obs")||""};
+        var comDet=Object.assign({}, base, {detalhes:fd.get("detalhes")||""});
+        var r=await sb.from("loja_compras").insert(Object.assign({loja_id:state.user.id}, comDet)).select().single();
+        if(r.error && erroColuna(r.error,"detalhes")){
+          var r2=await sb.from("loja_compras").insert(Object.assign({loja_id:state.user.id}, base)).select().single();
+          if(r2.error){ toast("Erro: "+r2.error.message); return; }
+          state.showForm.compras=false; avisoColunaFaltando("detalhes da compra"); loadAll(); return;
+        }
+        if(r.error){ toast("Erro: "+r.error.message); return; }
+        state.showForm.compras=false; toast("Compra salva."); loadAll(); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-conferir-compra]"),function(b){ b.onclick=function(){ abrirConferirCompra(parseInt(b.getAttribute("data-conferir-compra"),10)); }; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ajustar-preco]"),function(b){ b.onclick=function(){ abrirAjustarPreco(parseInt(b.getAttribute("data-ajustar-preco"),10)); }; });
+  },0);
+  return repoHtml+'<section class="panel"><div class="panel-head"><h2>Compras</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="compras">+ Nova compra</button></div>'
+    +'<p class="hint" style="margin-bottom:12px">Total das compras: <b>'+brl(tBrl)+'</b> ('+usd(tUsd)+') • '+tUn+' unidades</p>'+form+rows+'</section>';
 }
 
 /* ---------- ENCOMENDAS ---------- */
@@ -1432,10 +1982,14 @@ function rEncomendas(){
     +'<div><label>Previsão</label><input name="prev" type="date" /></div>'
     +'<div class="wide"><label>Observação</label><input name="obs" /></div></div>'
     +'<div class="form-actions"><button class="btn primary" type="submit">Salvar encomenda</button><button class="btn" type="button" data-toggle-form="encomendas">Cancelar</button></div></form>' : "";
+  var encAtivas=state.encomendas.filter(function(e){return e.status==="pendente"||e.status==="confirmada"||e.status==="chegou";});
+  var encReceber=encAtivas.reduce(function(s,e){return s+Math.max(0,(e.valor_total_centavos||0)-(e.valor_sinal_centavos||0));},0);
   var rows = state.encomendas.length ? '<div class="rows">'+state.encomendas.map(function(e){
-    return '<div class="row-card"><div class="top"><span class="title">'+esc(e.cliente_nome)+'</span>'+statusPill(e.status)+'<span class="val">'+brl(e.valor_total_centavos)+'</span></div>'
-    +'<div class="meta">'+esc(e.produto_descricao)+' • '+(e.quantidade||1)+' un.'+(e.codigo_estoque?' • cód. <span class="mono">'+esc(e.codigo_estoque)+'</span>':"")+'</div>'
-    +'<div class="meta">Sinal '+brl(e.valor_sinal_centavos)+' • Encomenda: '+fmtDate(e.data_encomenda)+(e.data_prevista?" • Previsão: "+fmtDate(e.data_prevista):"")+'</div>'
+    var saldoE=Math.max(0,(e.valor_total_centavos||0)-(e.valor_sinal_centavos||0));
+    var atrasada = e.data_prevista && String(e.data_prevista).slice(0,10)<today() && (e.status==="pendente"||e.status==="confirmada");
+    return '<div class="row-card"><div class="top"><span class="title">'+esc(e.cliente_nome)+'</span>'+statusPill(e.status)+(atrasada?'<span class="pill red">Previsão vencida</span>':"")+'<span class="val">'+brl(e.valor_total_centavos)+'</span></div>'
+    +'<div class="meta">'+esc(e.produto_descricao)+' • '+(e.quantidade||1)+' un.'+(e.codigo_estoque?' • cód. <span class="mono">'+esc(e.codigo_estoque)+'</span>':"")+(e.contato?" • "+esc(e.contato):"")+'</div>'
+    +'<div class="meta">Total '+brl(e.valor_total_centavos)+' • Sinal '+brl(e.valor_sinal_centavos)+' • <b>Saldo '+brl(saldoE)+'</b> • Encomenda: '+fmtDate(e.data_encomenda)+(e.data_prevista?" • Previsão: "+fmtDate(e.data_prevista):"")+'</div>'
     +'<div class="actions"><select data-enc-status="'+e.id+'" style="width:auto;min-width:150px">'
     +["pendente","confirmada","chegou","entregue","cancelada"].map(function(s){ return '<option value="'+s+'"'+(e.status===s?" selected":"")+'>'+s+'</option>'; }).join("")
     +'</select><button class="btn small danger" data-del="loja_encomendas:'+e.id+'">Excluir</button></div></div>';
@@ -1446,13 +2000,14 @@ function rEncomendas(){
       if(row){ state.showForm.encomendas=false; toast("Encomenda salva."); loadAll(); } });
     Array.prototype.forEach.call(document.querySelectorAll("[data-enc-status]"),function(sel){ sel.onchange=async function(){ if(await upd("loja_encomendas", parseInt(sel.getAttribute("data-enc-status"),10), {status:sel.value})){ toast("Status atualizado."); loadAll(); } }; });
   },0);
-  return '<section class="panel"><div class="panel-head"><h2>Encomendas</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="encomendas">+ Nova encomenda</button></div>'+form+rows+'<datalist id="dlClientes">'+state.clientes.map(function(c){return '<option value="'+esc(c.nome)+'">';}).join("")+'</datalist></section>';
+  return '<section class="panel"><div class="panel-head"><h2>Encomendas</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="encomendas">+ Nova encomenda</button></div>'
+    +'<p class="hint" style="margin-bottom:12px">Encomendas ativas: <b>'+encAtivas.length+'</b> • Saldo a receber das encomendas (total − sinal): <b>'+brl(encReceber)+'</b></p>'+form+rows+'<datalist id="dlClientes">'+state.clientes.map(function(c){return '<option value="'+esc(c.nome)+'">';}).join("")+'</datalist></section>';
 }
 
 /* ---------- PEDIDOS & VENDAS ---------- */
 if(!state.carrinho) state.carrinho={pedido:[],venda:[]};
 function cartTagDe(obs){ var m=/\[cart:([A-Za-z0-9]+)\]/.exec(obs||""); return m?m[1]:null; }
-function obsSemTag(obs){ return String(obs||"").replace(/\s*\[cart:[A-Za-z0-9]+\]/g,"").trim(); }
+function obsSemTag(obs){ return typeof obsLimpa==="function" ? obsLimpa(obs) : String(obs||"").replace(/\s*\[cart:[A-Za-z0-9]+\]/g,"").trim(); }
 function grupoDe(v){ var t=cartTagDe(v.observacao); if(!t) return [v]; var g=state.vendas.filter(function(x){return cartTagDe(x.observacao)===t;}); return g.length?g:[v]; }
 function agruparVendas(list){
   var vistos={}, grupos=[];
@@ -1464,48 +2019,83 @@ function agruparVendas(list){
 }
 function cartListHTML(prefix){
   var cart=state.carrinho[prefix]||[];
-  if(!cart.length) return '<div class="cart-empty">Carrinho vazio — preencha o produto acima e toque em <b>“+ Adicionar item ao carrinho”</b> para juntar vários itens neste '+(prefix==="pedido"?"pedido":"venda")+'.</div>';
-  var tot=0;
-  var h=cart.map(function(it,idx){ var sub=it.qtd*it.preco; tot+=sub;
-    return '<div class="cart-item"><span><b>'+esc(it.produto)+'</b>'+(it.codigo?' • cód. <span class="mono">'+esc(it.codigo)+'</span>':"")+' • '+it.qtd+' un. × '+brl(it.preco)+'</span><span class="ci-val">'+brl(sub)+'</span><button type="button" class="btn small danger ci-rem" data-cart-rem="'+idx+'">Remover</button></div>';
+  if(!cart.length) return '<div class="cart-empty">Carrinho vazio — preencha o produto acima e toque em <b>“+ Adicionar item ao carrinho”</b> para juntar vários itens neste '+(prefix==="pedido"?"pedido":prefix==="externa"?"venda externa":"venda")+'.</div>';
+  var subVarejo=0, descAtac=0, totItens=0;
+  var h=cart.map(function(it,idx){
+    var fin=finalCartCent(it); var p=pctItemCart(it);
+    subVarejo+=it.qtd*it.preco; descAtac+=it.qtd*(it.preco-fin); totItens+=it.qtd*fin;
+    return '<div class="cart-item"><span><b>'+esc(it.produto)+'</b>'+(it.codigo?' • cód. <span class="mono">'+esc(it.codigo)+'</span>':"")+' • '+it.qtd+' un. × '+brl(fin)+(p?' <span style="color:var(--brand);font-weight:700">(atacado −'+String(p).replace(".",",")+'% de '+brl(it.preco)+')</span>':' (varejo)')+'</span><span class="ci-val">'+brl(it.qtd*fin)+'</span><button type="button" class="btn small danger ci-rem" data-cart-rem="'+idx+'">Remover</button></div>';
   }).join("");
-  return h+'<div class="cart-total"><span>Total do carrinho ('+cart.length+(cart.length===1?" item":" itens")+')</span><span>'+brl(tot)+'</span></div>';
+  h+='<div class="kv-rows" style="margin-top:10px"><div class="kv"><span>Subtotal no varejo</span><span>'+brl(subVarejo)+'</span></div>'
+    +(descAtac>0?'<div class="kv"><span>Desconto do atacado</span><b style="color:var(--brand)">− '+brl(descAtac)+'</b></div>':"")
+    +'</div><div class="cart-total"><span>Total dos itens ('+cart.length+(cart.length===1?" item":" itens")+')</span><span>'+brl(totItens)+'</span></div>';
+  return h;
 }
+if(!state.modoVenda) state.modoVenda={pedido:"varejo",venda:"varejo"};
 function vendaForm(prefix, modo){
   /* modo: 'pedido' (pendente) ou 'venda' (concluida direta) */
-  return '<form class="form-panel" id="f'+prefix+'"><div class="form-grid">'
+  var mv=state.modoVenda[prefix]||"varejo";
+  return '<form class="form-panel" id="f'+prefix+'">'
+    +'<div class="modo-tabs" role="group" aria-label="Tipo de venda: varejo ou atacado">'
+    +'<button type="button" data-modo-venda="varejo" class="'+(mv==="varejo"?"on":"")+'">🛍️ Venda Varejo</button>'
+    +'<button type="button" data-modo-venda="atacado" class="'+(mv==="atacado"?"on":"")+'">🏷️ Venda Atacado</button></div>'
+    +'<p class="hint" id="'+prefix+'ModoHint" style="margin-bottom:10px">'+(mv==="atacado"?"Tela de atacado: cada item entra pelo preço de atacado — o preço de varejo menos o % de desconto do item.":"Tela de varejo: os itens entram no carrinho pelo preço de varejo.")+'</p>'
+    +'<div class="form-grid">'
     +'<div><label>Cliente *</label><input name="cliente" required list="dlClientes" /></div>'
     +'<div><label>Contato (WhatsApp ou e-mail)</label><input name="contato" /></div>'
     +'<div class="wide"><label>Produto *</label><input name="produto" list="dlProdutos" /></div>'
+    +'<div class="wide" id="'+prefix+'FotoWrap" hidden><img class="foto-preview" id="'+prefix+'FotoImg" alt="Foto do produto selecionado" style="max-height:260px" /><p class="hint" style="margin-top:6px">Foto do produto selecionado — mostre ao cliente na hora da venda.</p></div>'
     +'<div><label>Cód. estoque</label><input name="codigo" placeholder="Para baixar o estoque" /></div>'
     +'<div><label>Quantidade</label><input name="qtd" type="number" step="1" min="1" value="1" id="'+prefix+'Qtd" /></div>'
-    +'<div><label>Preço unitário (R$)</label><input name="preco" type="number" step="0.01" min="0" value="0" id="'+prefix+'Preco" /></div>'
+    +'<div><label>Preço de varejo (R$)</label><input name="preco" type="number" step="0.01" min="0" value="0" id="'+prefix+'Preco" /></div>'
+    +'<div id="'+prefix+'PctWrap"'+(mv==="atacado"?"":" hidden")+'><label>Desconto do atacado (%)</label><input name="pct" type="number" step="0.1" min="0" max="99" value="'+PCT_ATACADO_PADRAO+'" id="'+prefix+'Pct" /></div>'
     +'<div><label>Forma</label><select name="forma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="cartao">Cartão</option><option value="crediario">Crediário</option></select></div>'
     +(modo==="venda" ? '<div><label>Valor pago (R$)</label><input name="pago" type="number" step="0.01" min="0" value="0" /></div>' : "")
     +'<div><label>Data</label><input name="data" type="date" value="'+today()+'" /></div>'
     + discFields(prefix, 0)
     +'<div class="wide"><label>Observação</label><input name="obs" /></div></div>'
+    +'<p class="hint" style="margin-top:8px" id="'+prefix+'PrecoItem"></p>'
     +'<div class="cart-box"><div class="cart-head"><b>🛒 Carrinho — vários itens no mesmo '+(modo==="pedido"?"pedido":"venda")+'</b><span class="hint">Adicione item por item; eles são salvos juntos, num cartão só.</span></div>'
     +'<div id="'+prefix+'CartList">'+cartListHTML(prefix)+'</div>'
     +'<div class="form-actions" style="margin-top:10px"><button class="btn" type="button" id="'+prefix+'AddCart">+ Adicionar item ao carrinho</button></div></div>'
+    + freteCamposHTML(prefix)
     +'<p class="hint" style="margin-top:8px" id="'+prefix+'Subtotal">Subtotal: R$ 0,00 — o desconto em R$ e em % é calculado sobre ele.</p>'
     +'<div class="form-actions"><button class="btn primary" type="submit">'+(modo==="pedido"?"Salvar pedido (pendente)":"Registrar venda")+'</button><button class="btn" type="button" data-toggle-form="'+prefix+'">Cancelar</button></div></form>';
 }
 function bindVendaForm(prefix, modo){
   var f=$("f"+prefix); if(!f) return;
   if(!state.carrinho[prefix]) state.carrinho[prefix]=[];
+  if(!state.modoVenda) state.modoVenda={pedido:"varejo",venda:"varejo"};
   var cart=state.carrinho[prefix];
+  var modoAtual=state.modoVenda[prefix]||"varejo";
   function cartSubtotal(){ return cart.reduce(function(s,it){return s+it.qtd*it.preco;},0); }
+  function freteAtual(){ return freteDeForm(new FormData(f)); }
   function itemAtual(){
     var fd=new FormData(f);
     var produto=String(fd.get("produto")||"").trim();
     if(!produto) return null;
-    return { produto:produto, codigo:String(fd.get("codigo")||"").trim(), qtd:parseInt(fd.get("qtd"),10)||1, preco:cents(fd.get("preco")) };
+    var pct=0;
+    if(modoAtual==="atacado"){
+      pct=parseFloat(fd.get("pct"))||0;
+      if(!(pct>0&&pct<100)) pct=-1; /* inválido: sinaliza no adicionar/enviar */
+    }
+    return { produto:produto, codigo:String(fd.get("codigo")||"").trim(), qtd:parseInt(fd.get("qtd"),10)||1, preco:cents(fd.get("preco")), pct:(pct>0?pct:0), pctInvalido:(pct===-1) };
   }
   function recalc(){
     var atual=itemAtual();
-    var sub=cartSubtotal()+((atual)?atual.qtd*atual.preco:0);
-    $(prefix+"Subtotal").textContent="Subtotal: "+brl(sub)+(cart.length?" (carrinho "+brl(cartSubtotal())+(atual?" + item atual "+brl(atual.qtd*atual.preco):"")+")":"")+" — desconto em R$ e em % calculado sobre ele.";
+    var sub=cartSubtotal()+((atual&&!atual.pctInvalido)?atual.qtd*atual.preco:0);
+    var totItens=cart.reduce(function(s,it){return s+it.qtd*finalCartCent(it);},0)+((atual&&!atual.pctInvalido)?atual.qtd*finalCartCent(atual):0);
+    var fr=freteAtual(); var frC=freteCobradoCent(fr);
+    var pi=$(prefix+"PrecoItem");
+    if(pi){
+      if(atual&&atual.preco>0&&!atual.pctInvalido){
+        var fin=finalCartCent(atual);
+        pi.innerHTML="Preço deste item: <b>"+brl(fin)+"</b> a unidade ("+(pctItemCart(atual)?"atacado: "+brl(atual.preco)+" − "+String(pctItemCart(atual)).replace(".",",")+"%":"varejo")+")"+(atual.qtd>1?" • "+atual.qtd+" un. = <b>"+brl(fin*atual.qtd)+"</b>":"");
+      } else if(atual&&atual.pctInvalido){ pi.textContent="Informe o % de desconto do atacado (maior que 0 e menor que 100) para ver o preço do item."; }
+      else pi.textContent="Escolha o produto e o preço para ver o valor que entra no carrinho.";
+    }
+    var st=$(prefix+"Subtotal");
+    if(st) st.innerHTML="Subtotal no varejo: <b>"+brl(sub)+"</b> • Total dos itens: <b>"+brl(totItens)+"</b>"+(frC>0?" • Frete (comprador): <b>"+brl(frC)+"</b> • <b>Total geral: "+brl(totItens+frC)+"</b>":"")+" — o desconto em R$ e em % é calculado sobre o subtotal no varejo.";
     var r=$(prefix+"DescR"), p=$(prefix+"DescP");
     if(r){ r.setAttribute("data-disc-r", sub); } if(p){ p.setAttribute("data-disc-p", sub); }
   }
@@ -1517,23 +2107,75 @@ function bindVendaForm(prefix, modo){
     });
     recalc();
   }
+  /* telas Venda Varejo / Venda Atacado: trocar reaplica o modo aos itens do carrinho */
+  Array.prototype.forEach.call(f.querySelectorAll("[data-modo-venda]"),function(b){
+    b.onclick=function(){
+      var m=b.getAttribute("data-modo-venda"); if(m===modoAtual) return;
+      modoAtual=m; state.modoVenda[prefix]=m;
+      cart.forEach(function(it){
+        if(m==="varejo"){ it.pct=0; }
+        else { var sv=pctAtacadoSalvo(it.codigo); it.pct = it.pct>0 ? it.pct : (sv!==null?sv:PCT_ATACADO_PADRAO); }
+      });
+      Array.prototype.forEach.call(f.querySelectorAll("[data-modo-venda]"),function(x){ x.classList.toggle("on", x.getAttribute("data-modo-venda")===m); });
+      var hint=$(prefix+"ModoHint"); if(hint) hint.textContent = m==="atacado" ? "Tela de atacado: cada item entra pelo preço de atacado — o preço de varejo menos o % de desconto do item." : "Tela de varejo: os itens entram no carrinho pelo preço de varejo.";
+      var pw=$(prefix+"PctWrap"); if(pw) pw.hidden = m!=="atacado";
+      drawCart();
+    };
+  });
+  /* frete: quem paga */
+  var pagHidden=$(prefix+"FretePagador");
+  Array.prototype.forEach.call(f.querySelectorAll("[data-frete-pagador]"),function(b){
+    b.onclick=function(){
+      var v=b.getAttribute("data-frete-pagador");
+      if(pagHidden) pagHidden.value=v;
+      Array.prototype.forEach.call(f.querySelectorAll("[data-frete-pagador]"),function(x){ x.classList.toggle("on", x===b); });
+      var vv=$(prefix+"FreteValores"); if(vv) vv.style.display = v==="isento" ? "none" : "";
+      var fh=$(prefix+"FreteHint");
+      if(fh) fh.textContent = v==="isento" ? "Isento: nenhum valor de frete é cobrado neste pedido — fica anotado na observação."
+        : v==="loja" ? "Frete por conta da loja: o valor fica anotado no pedido, mas não é cobrado do cliente."
+        : "O valor entra no total cobrado do cliente, como um item “Frete” do pedido.";
+      recalc();
+    };
+  });
+  var fv=$(prefix+"FreteValor"); if(fv) fv.addEventListener("input",recalc);
   $(prefix+"Qtd").addEventListener("input",recalc); $(prefix+"Preco").addEventListener("input",recalc);
+  var pctInp=$(prefix+"Pct"); if(pctInp) pctInp.addEventListener("input",recalc);
   var prodInput=f.querySelector('[name="produto"]'), codInput=f.querySelector('[name="codigo"]');
+  function mostrarFotoItem(item){
+    var wrap=$(prefix+"FotoWrap"), img=$(prefix+"FotoImg");
+    if(!wrap||!img) return;
+    if(item&&item.foto){ img.src=item.foto; img.alt="Foto de "+item.nome; wrap.hidden=false; }
+    else wrap.hidden=true;
+  }
   if(prodInput){
     prodInput.addEventListener("input",recalc);
     prodInput.addEventListener("change",function(){
-      var nome=prodInput.value.trim().toLowerCase(); if(!nome) return;
+      var nome=prodInput.value.trim().toLowerCase(); if(!nome) { mostrarFotoItem(null); return; }
       var item=state.estoque.filter(function(i){return String(i.nome||"").trim().toLowerCase()===nome;})[0];
-      if(item){ if(codInput) codInput.value=item.codigo||""; $(prefix+"Preco").value=((item.preco_centavos||0)/100).toFixed(2); recalc(); }
+      if(item){
+        if(codInput) codInput.value=item.codigo||"";
+        $(prefix+"Preco").value=((item.preco_centavos||0)/100).toFixed(2);
+        var sv=pctAtacadoSalvo(item.codigo); if(sv!==null&&pctInp) pctInp.value=sv;
+        mostrarFotoItem(item); recalc();
+      } else mostrarFotoItem(null);
     });
   }
+  if(codInput) codInput.addEventListener("change",function(){
+    var cod=codInput.value.trim(); if(!cod) return;
+    var item=state.estoque.filter(function(i){return String(i.codigo)===cod;})[0];
+    if(item){ mostrarFotoItem(item); var sv=pctAtacadoSalvo(item.codigo); if(sv!==null&&pctInp) pctInp.value=sv; }
+  });
   var addBtn=$(prefix+"AddCart");
   if(addBtn) addBtn.onclick=function(){
     var it=itemAtual();
     if(!it){ toast("Preencha o produto antes de adicionar ao carrinho."); if(prodInput) prodInput.focus(); return; }
+    if(it.pctInvalido){ toast("Informe o % de desconto do atacado (maior que 0 e menor que 100)."); if(pctInp) pctInp.focus(); return; }
+    if(it.preco<=0){ toast("Informe o preço de varejo do item."); $(prefix+"Preco").focus(); return; }
+    if(it.pct>0) salvarPctAtacado(it.codigo, it.pct);
     cart.push(it);
     if(prodInput) prodInput.value=""; if(codInput) codInput.value="";
     $(prefix+"Qtd").value=1; $(prefix+"Preco").value=0;
+    mostrarFotoItem(null);
     drawCart(); toast("Item adicionado ao carrinho ("+cart.length+(cart.length===1?" item":" itens")+").");
     if(prodInput) prodInput.focus();
   };
@@ -1543,25 +2185,35 @@ function bindVendaForm(prefix, modo){
     var itens=cart.slice();
     var atual=itemAtual(); if(atual) itens.push(atual);
     if(!itens.length){ toast("Informe o produto ou adicione itens ao carrinho."); if(prodInput) prodInput.focus(); return; }
+    if(itens.some(function(it){return it.pctInvalido;})){ toast("Informe o % de desconto do atacado (maior que 0 e menor que 100)."); return; }
+    itens.forEach(function(it){ if(it.pct>0) salvarPctAtacado(it.codigo, it.pct); });
+    var fr=freteDeForm(fd); var frC=freteCobradoCent(fr);
     var sub=itens.reduce(function(s,it){return s+it.qtd*it.preco;},0);
-    var desc=getDesconto(prefix, sub);
-    var tag = itens.length>1 ? String(Date.now()).slice(-6)+Math.random().toString(36).slice(2,6) : null;
-    var obsBase=String(fd.get("obs")||"");
-    var obsFinal=(obsBase+(tag?" [cart:"+tag+"]":"")).trim();
-    /* desconto rateado proporcional ao subtotal de cada item; o resto fica no ultimo */
-    var descRestante=desc, subRestante=sub;
-    function descDoItem(it){
-      if(itens.length===1) return desc;
+    /* desconto do formulário (R$/% sobre o subtotal no varejo), rateado
+       proporcional; o desconto do atacado de cada item é exato por item */
+    var descForm=getDesconto(prefix, sub);
+    var descRestante=descForm, subRestante=sub;
+    function descFormDoItem(it){
       if(subRestante<=0) return 0;
       var d=Math.round(descRestante*(it.qtd*it.preco)/subRestante);
       descRestante-=d; subRestante-=(it.qtd*it.preco); return d;
     }
+    var linhas=itens.map(function(it){
+      var dAtac=it.qtd*(it.preco-finalCartCent(it));
+      var d=dAtac+descFormDoItem(it);
+      return { it:it, desconto:d, total:it.qtd*it.preco-d };
+    });
+    if(frC>0) linhas.push({ it:{produto:"Frete",codigo:"",qtd:1,preco:frC,pct:0}, desconto:0, total:frC });
+    var tag = linhas.length>1 ? String(Date.now()).slice(-6)+Math.random().toString(36).slice(2,6) : null;
+    var obsBase=String(fd.get("obs")||"");
+    var notaF=notaFrete(fr);
+    var obsFinal=((obsBase+(notaF?(obsBase?" • ":"")+notaF:""))+(tag?" [cart:"+tag+"]":"")).trim();
     var salvos=[];
-    for(var i=0;i<itens.length;i++){
-      var it=itens[i], d=descDoItem(it);
+    for(var i=0;i<linhas.length;i++){
+      var ln=linhas[i], it=ln.it;
       var base={ cliente_nome:fd.get("cliente"), contato:fd.get("contato")||"", produto_descricao:it.produto,
         codigo_estoque:it.codigo, quantidade:it.qtd, preco_unit_centavos:it.preco,
-        valor_total_centavos:it.qtd*it.preco-d, desconto_centavos:d, forma_pagamento:fd.get("forma"),
+        valor_total_centavos:ln.total, desconto_centavos:ln.desconto, forma_pagamento:fd.get("forma"),
         data_venda:fd.get("data")||today(), observacao:obsFinal };
       if(modo==="pedido"){ base.status="pendente"; base.valor_pago_centavos=0; }
       else { base.status="concluida"; base.valor_pago_centavos=0; }
@@ -1772,38 +2424,323 @@ function bindVendaCards(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-del-grupo]"),function(b){ b.onclick=async function(){ var rows=state.vendas.filter(function(x){return cartTagDe(x.observacao)===b.getAttribute("data-del-grupo");}); if(!rows.length) return; if(!(await showConfirm("Excluir todos os "+rows.length+" itens deste registro?"))) return; for(var i=0;i<rows.length;i++){ if(rows[i].status==="concluida"||rows[i].status==="entregue") await estornarVenda(rows[i]); var r=await sb.from("loja_vendas").delete().eq("id",rows[i].id).eq("loja_id",state.user.id); if(r.error){ toast("Erro: "+r.error.message); return; } } toast("Excluído."); loadAll(); }; });
 }
 function dlProdutos(){ return '<datalist id="dlProdutos">'+state.estoque.map(function(i){return '<option value="'+esc(i.nome)+'">';}).join("")+'</datalist><datalist id="dlClientes">'+state.clientes.map(function(c){return '<option value="'+esc(c.nome)+'">';}).join("")+'</datalist>'; }
+function filtrarVendasBusca(list, key){
+  var q=(state.search[key]||"").toLowerCase(); if(!q) return list;
+  return list.filter(function(v){ return (v.cliente_nome+" "+(v.produto_descricao||"")+" "+(v.codigo_estoque||"")).toLowerCase().indexOf(q)>=0; });
+}
 function rPedidos(){
-  var list=pendentes();
+  var list=filtrarVendasBusca(pendentes(),"pedidos");
   var form = state.showForm.pedido ? vendaForm("pedido","pedido") : "";
   var rows = list.length ? '<div class="rows">'+vendasHTML(list,"pedido")+'</div>'
     : '<div class="empty"><b>Nenhum pedido pendente</b>Crie um pedido: ele fica aguardando aqui e só vira venda quando você concluir.</div>';
   setTimeout(function(){ bindVendaForm("pedido","pedido"); bindVendaCards(); },0);
-  return '<section class="panel"><div class="panel-head"><h2>Pedidos</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="pedido">+ Novo pedido</button></div>'
-    +'<p class="hint" style="margin-bottom:12px">Pedido nasce <b>pendente</b>: não baixa estoque, não lança no caixa nem no crediário. No formulário, use o <b>🛒 carrinho</b> para juntar vários itens no mesmo pedido. Envie por WhatsApp ou e-mail e, quando fechar, toque em <b>Concluir venda</b>.</p>'+form+rows+dlProdutos()+'</section>';
+  return '<section class="panel"><div class="panel-head"><h2>Pedidos</h2>'+searchBox("pedidos","Buscar cliente, produto ou código…")+'<div class="sp"></div><button class="btn primary small" data-toggle-form="pedido">+ Novo pedido</button></div>'
+    +'<p class="hint" style="margin-bottom:12px">Pedido nasce <b>pendente</b>: não baixa estoque, não lança no caixa nem no crediário. No formulário, escolha a tela <b>Venda Varejo</b> ou <b>Venda Atacado</b>, use o <b>🛒 carrinho</b> para juntar vários itens no mesmo pedido e preencha o <b>frete</b> se tiver envio. Envie por WhatsApp ou e-mail e, quando fechar, toque em <b>Concluir venda</b>.</p>'+form+rows+dlProdutos()+'</section>';
 }
 function rVendas(){
-  var list=vendasAtivas();
-  var canceladas=state.vendas.filter(function(v){return v.status==="cancelada";});
+  var list=filtrarVendasBusca(vendasAtivas(),"vendas");
+  var canceladas=filtrarVendasBusca(state.vendas.filter(function(v){return v.status==="cancelada" && !ehExterna(v);}),"vendas");
   var form = state.showForm.venda ? vendaForm("venda","venda") : "";
   var rows = list.length ? '<div class="rows">'+vendasHTML(list,"venda")+'</div>'
     : '<div class="empty"><b>Nenhuma venda concluída</b>Conclua um pedido na aba Pedidos ou registre uma venda direta aqui.</div>';
   var canc = canceladas.length ? '<section class="panel"><div class="panel-head"><h2>Canceladas</h2></div><div class="rows">'+vendasHTML(canceladas,"venda")+'</div></section>' : "";
-  setTimeout(function(){ bindVendaForm("venda","venda"); bindVendaCards(); },0);
-  return '<section class="panel"><div class="panel-head"><h2>Vendas</h2><div class="sp"></div><button class="btn primary small" data-toggle-form="venda">+ Venda direta</button></div>'+form+rows+dlProdutos()+'</section>'+canc;
+  setTimeout(function(){ bindVendaForm("venda","venda"); bindVendaCards(); var rb=$("relVendasBtn"); if(rb) rb.onclick=function(){ abrirRelatorioVendas(); }; },0);
+  return '<section class="panel"><div class="panel-head"><h2>Vendas</h2>'+searchBox("vendas","Buscar cliente, produto ou código…")+'<div class="sp"></div><button class="btn small" type="button" id="relVendasBtn">Relatório de vendas — por dia e período</button><button class="btn primary small" data-toggle-form="venda">+ Venda direta</button></div>'+form+rows+dlProdutos()+'</section>'+canc;
+}
+
+/* ---------- VENDA EXTERNA ---------- */
+if(!state.extFiltro) state.extFiltro={vend:"",de:"",ate:""};
+function totaisGrupoV(rows){
+  var t={subtotal:0,desconto:0,total:0,pago:0,unidades:0};
+  rows.forEach(function(r){ t.subtotal+=(r.preco_unit_centavos||0)*(r.quantidade||1); t.desconto+=(r.desconto_centavos||0); t.total+=(r.valor_total_centavos||0); t.pago+=(r.valor_pago_centavos||0); t.unidades+=(r.quantidade||1); });
+  t.saldo=Math.max(0,t.total-t.pago);
+  return t;
+}
+function vendedorasConhecidas(){
+  var s={};
+  vendasExternasTodas().forEach(function(v){ var n=externaVendedora(v.observacao); if(n) s[n]=true; });
+  return Object.keys(s).sort(function(a,b){return a.localeCompare(b,"pt-BR");});
+}
+function resumoExterna(rows){
+  var vend=externaVendedora(rows[0].observacao);
+  var txt=resumoGrupo(rows);
+  return txt.replace("\n", "\nVendedora: "+vend+"\n");
+}
+function sendButtonsExterna(rows){
+  var digits=String(rows[0].contato||"").replace(/\D/g,"");
+  var num=digits?(digits.length<=11?"55"+digits:digits):"";
+  var wa="https://wa.me/"+num+"?text="+encodeURIComponent(resumoExterna(rows));
+  var to=/.+@.+\..+/.test(rows[0].contato||"")?rows[0].contato:"";
+  var loja=state.loja?state.loja.nome_loja:"Loja";
+  var mail="mailto:"+to+"?subject="+encodeURIComponent("Venda externa — "+loja)+"&body="+encodeURIComponent(resumoExterna(rows));
+  return '<a class="btn small" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a><a class="btn small" href="'+mail+'">E-mail</a>';
+}
+function externaFormHTML(){
+  var sug={};
+  vendedorasConhecidas().forEach(function(n){ sug[n]=true; });
+  state.clientes.forEach(function(c){ sug[c.nome]=true; });
+  var sugList=Object.keys(sug).sort(function(a,b){return a.localeCompare(b,"pt-BR");});
+  return '<form class="form-panel" id="fexterna">'
+  +'<h3 style="font-size:1.02rem;font-weight:800;margin-bottom:6px">Nova venda externa</h3>'
+  +'<p class="hint" style="margin-bottom:10px">Venda feita por uma vendedora de fora da loja. Ela já nasce <b>concluída</b>: baixa no estoque pelo código de cada item, lança no caixa se for à vista ou no crediário <b>do cliente</b> se for a prazo — e fica separada das vendas da loja, só nesta aba.</p>'
+  +'<div class="form-grid">'
+  +'<div><label>Vendedora *</label><input name="vendedora" id="extVendedora" list="dlVendedoras" placeholder="Ex.: Natália Cléo" /><p class="hint" style="margin-top:4px">Digite o nome ou escolha uma sugestão (quem já vendeu por fora ou está na lista de clientes).</p></div>'
+  +'<div><label>Cliente *</label><input name="cliente" required list="dlClientes" /></div>'
+  +'<div class="wide" id="extAvisoVendedora" hidden><p class="hint" style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px"></p></div>'
+  +'<div><label>Contato (WhatsApp ou e-mail do cliente)</label><input name="contato" /></div>'
+  +'<div class="wide"><label>Produto *</label><input name="produto" list="dlProdutos" /></div>'
+  +'<div><label>Cód. estoque</label><input name="codigo" placeholder="Para baixar o estoque" /></div>'
+  +'<div><label>Quantidade</label><input name="qtd" type="number" step="1" min="1" value="1" id="externaQtd" /></div>'
+  +'<div><label>Preço unitário (R$)</label><input name="preco" type="number" step="0.01" min="0" value="0" id="externaPreco" /></div>'
+  +'<div><label>Forma</label><select name="forma" id="extForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="cartao">Cartão</option><option value="crediario">Crediário</option></select></div>'
+  +'<div><label>Valor pago (R$) — vazio = total (crediário = 0)</label><input name="pago" type="number" step="0.01" min="0" placeholder="Vazio = total" /></div>'
+  +'<div><label>Data</label><input name="data" type="date" value="'+today()+'" /></div>'
+  + discFields("ext", 0)
+  +'<div class="wide"><label>Observação</label><input name="obs" /></div></div>'
+  +'<div class="cart-box"><div class="cart-head"><b>🛒 Carrinho da venda externa</b><span class="hint">Adicione item por item; eles são salvos juntos, num cartão só.</span></div>'
+  +'<div id="externaCartList">'+cartListHTML("externa")+'</div>'
+  +'<div class="form-actions" style="margin-top:10px"><button class="btn" type="button" id="externaAddCart">+ Adicionar item ao carrinho</button></div></div>'
+  +'<p class="hint" style="margin-top:8px" id="externaSubtotal">Subtotal: R$ 0,00 — o desconto em R$ e em % é calculado sobre ele.</p>'
+  +'<div class="form-actions"><button class="btn primary" type="submit">Registrar venda externa</button><button class="btn" type="button" data-toggle-form="externa">Cancelar</button></div>'
+  +'<datalist id="dlVendedoras">'+sugList.map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist></form>';
+}
+function bindExternaForm(){
+  var f=$("fexterna"); if(!f) return;
+  if(!state.carrinho.externa) state.carrinho.externa=[];
+  var cart=state.carrinho.externa;
+  function itemAtual(){
+    var fd=new FormData(f);
+    var produto=String(fd.get("produto")||"").trim();
+    if(!produto) return null;
+    return { produto:produto, codigo:String(fd.get("codigo")||"").trim(), qtd:parseInt(fd.get("qtd"),10)||1, preco:cents(fd.get("preco")), pct:0 };
+  }
+  function recalc(){
+    var atual=itemAtual();
+    var sub=cart.reduce(function(s,it){return s+it.qtd*it.preco;},0)+((atual)?atual.qtd*atual.preco:0);
+    var st=$("externaSubtotal"); if(st) st.textContent="Subtotal: "+brl(sub)+" — desconto em R$ e em % calculado sobre ele.";
+    var r=$("extDescR"), p=$("extDescP");
+    if(r) r.setAttribute("data-disc-r", sub); if(p) p.setAttribute("data-disc-p", sub);
+  }
+  function drawCart(){
+    var box=$("externaCartList"); if(!box) return;
+    box.innerHTML=cartListHTML("externa");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-cart-rem]"),function(b){ b.onclick=function(){ cart.splice(parseInt(b.getAttribute("data-cart-rem"),10),1); drawCart(); recalc(); }; });
+    recalc();
+  }
+  var prodInput=f.querySelector('[name="produto"]'), codInput=f.querySelector('[name="codigo"]');
+  $("externaQtd").addEventListener("input",recalc); $("externaPreco").addEventListener("input",recalc);
+  if(prodInput){
+    prodInput.addEventListener("input",recalc);
+    prodInput.addEventListener("change",function(){
+      var nome=prodInput.value.trim().toLowerCase(); if(!nome) return;
+      var item=state.estoque.filter(function(i){return String(i.nome||"").trim().toLowerCase()===nome;})[0];
+      if(item){ if(codInput) codInput.value=item.codigo||""; $("externaPreco").value=((item.preco_centavos||0)/100).toFixed(2); recalc(); }
+    });
+  }
+  var vendInp=$("extVendedora"), aviso=$("extAvisoVendedora");
+  if(vendInp) vendInp.addEventListener("input",function(){
+    var nome=vendInp.value.trim();
+    var ehCliente = !!nome && state.clientes.some(function(c){return normNome(c.nome)===normNome(nome);});
+    if(aviso){
+      aviso.hidden=!ehCliente;
+      if(ehCliente) aviso.querySelector("p").innerHTML="ℹ️ <b>"+esc(nome)+"</b> também é cliente da loja e tem a conta dela no crediário. Nesta venda ela é a <b>vendedora</b>: o cliente acima é um <b>cliente pessoal dela</b> — se a venda for a prazo, o saldo fica no nome desse cliente, separado da dívida dela.";
+    }
+  });
+  var addBtn=$("externaAddCart");
+  if(addBtn) addBtn.onclick=function(){
+    var it=itemAtual();
+    if(!it){ toast("Preencha o produto antes de adicionar ao carrinho."); if(prodInput) prodInput.focus(); return; }
+    cart.push(it);
+    if(prodInput) prodInput.value=""; if(codInput) codInput.value="";
+    $("externaQtd").value=1; $("externaPreco").value=0;
+    drawCart(); toast("Item adicionado ao carrinho ("+cart.length+(cart.length===1?" item":" itens")+").");
+    if(prodInput) prodInput.focus();
+  };
+  drawCart();
+  f.addEventListener("submit", async function(ev){
+    ev.preventDefault(); var fd=new FormData(f);
+    var vendedora=String(fd.get("vendedora")||"").trim();
+    if(!vendedora){ toast("Informe o nome da vendedora."); if(vendInp) vendInp.focus(); return; }
+    var itens=cart.slice();
+    var atual=itemAtual(); if(atual) itens.push(atual);
+    if(!itens.length){ toast("Informe o produto ou adicione itens ao carrinho."); if(prodInput) prodInput.focus(); return; }
+    var sub=itens.reduce(function(s,it){return s+it.qtd*it.preco;},0);
+    var desc=getDesconto("ext", sub);
+    if(sub>0 && desc>=sub){ toast("Desconto não pode ser igual ou maior que o subtotal."); return; }
+    var forma=fd.get("forma");
+    var total=sub-desc;
+    var pagoTxt=String(fd.get("pago")||"").trim();
+    var pago = pagoTxt==="" ? (forma==="crediario"?0:total) : cents(pagoTxt);
+    if(pago>total){ toast("Valor pago não pode ser maior que o total (já com desconto)."); return; }
+    var tag = itens.length>1 ? String(Date.now()).slice(-6)+Math.random().toString(36).slice(2,6) : null;
+    var obsBase=String(fd.get("obs")||"");
+    var obsFinal=("[["+"externa:"+encodeURIComponent(vendedora)+"]] "+obsBase+(tag?" [cart:"+tag+"]":"")).trim();
+    var descRestante=desc, subRestante=sub;
+    function descDoItem(it){
+      if(itens.length===1) return desc;
+      if(subRestante<=0) return 0;
+      var d=Math.round(descRestante*(it.qtd*it.preco)/subRestante);
+      descRestante-=d; subRestante-=(it.qtd*it.preco); return d;
+    }
+    var salvos=[];
+    for(var i=0;i<itens.length;i++){
+      var it=itens[i], d=descDoItem(it);
+      var row=await ins("loja_vendas", { cliente_nome:fd.get("cliente"), contato:fd.get("contato")||"", produto_descricao:it.produto,
+        codigo_estoque:it.codigo, quantidade:it.qtd, preco_unit_centavos:it.preco,
+        valor_total_centavos:it.qtd*it.preco-d, desconto_centavos:d, forma_pagamento:forma,
+        data_venda:fd.get("data")||today(), status:"concluida", valor_pago_centavos:0, observacao:obsFinal });
+      if(!row){ return; }
+      salvos.push(row);
+    }
+    state.carrinho.externa=[];
+    for(var j=0;j<salvos.length;j++) await aplicarEstoqueVenda(salvos[j]);
+    if(salvos.length){
+      var princ=Object.assign({}, salvos[0], { valor_total_centavos:total,
+        produto_descricao: salvos.length>1 ? salvos.length+" itens" : salvos[0].produto_descricao });
+      await upd("loja_vendas", salvos[0].id, { valor_pago_centavos:pago });
+      await aplicarFinanceiroVenda(princ, pago);
+    }
+    state.showForm.externa=false;
+    toast("Venda externa registrada para "+vendedora+".");
+    await loadAll();
+    if(salvos.length){
+      var grupo=grupoDe(salvos[0]);
+      if(grupo.length>1) abrirReciboGrupo(grupo); else abrirRecibo(state.vendas.filter(function(x){return x.id===salvos[0].id;})[0]||salvos[0]);
+    }
+  });
+}
+function externaCardHTML(rows){
+  var v=rows[0], tag=cartTagDe(v.observacao);
+  var t=totaisGrupoV(rows);
+  var vend=externaVendedora(v.observacao);
+  var ativa=v.status==="concluida"||v.status==="entregue";
+  var situacao = !ativa ? statusRecibo(v.status) : (t.saldo<=0 ? "Quitada" : (t.pago>0 ? "Parcial" : "A receber"));
+  var itens=rows.map(function(r){
+    return '<div class="meta">• '+esc(r.produto_descricao)+(r.codigo_estoque?' • cód. <span class="mono">'+esc(r.codigo_estoque)+'</span>':"")+' • '+(r.quantidade||1)+' un. × '+brl(r.preco_unit_centavos)+' = '+brl((r.preco_unit_centavos||0)*(r.quantidade||1))+'</div>';
+  }).join("");
+  return '<div class="row-card"><div class="top"><span class="title">'+esc(v.cliente_nome)+'</span><span class="pill '+(situacao==="Quitada"?"green":situacao==="Cancelada"?"red":"amber")+'">'+esc(situacao)+'</span>'+(rows.length>1?'<span class="pill gray">'+rows.length+' itens</span>':"")+'<span class="val">'+brl(t.total)+'</span></div>'
+  +'<div class="meta">Vendedora: <b>'+esc(vend)+'</b>'+(v.contato?" • "+esc(v.contato):"")+'</div>'
+  + itens
+  +(t.desconto>0?'<div class="meta">Subtotal '+brl(t.subtotal)+' • Desconto −'+brl(t.desconto)+'</div>':"")
+  +'<div class="meta">'+formaLabel(v.forma_pagamento)+' • '+fmtDate(v.data_venda)+' • Já pago '+brl(t.pago)+(t.saldo>0&&ativa?' • <b>Saldo '+brl(t.saldo)+'</b>':"")+'</div>'
+  +(obsSemTag(v.observacao)?'<div class="meta">'+esc(obsSemTag(v.observacao))+'</div>':"")
+  +'<div class="actions">'+sendButtonsExterna(rows)
+  +(ativa?'<button class="btn small primary" type="button" data-recibo-ext="'+v.id+'">Imprimir / Recibo</button>':"")
+  +'<span style="display:inline-flex;align-items:center;gap:6px"><label style="margin:0" for="extStatus'+v.id+'">Status</label><select id="extStatus'+v.id+'" data-ext-status="'+v.id+'" style="width:auto;min-width:140px">'
+  +["concluida","entregue","cancelada"].map(function(s){ return '<option value="'+s+'"'+(v.status===s?" selected":"")+'>'+statusRecibo(s)+'</option>'; }).join("")
+  +'</select></span>'
+  +'<button class="btn small danger" type="button" data-del-ext="'+v.id+'">Excluir</button></div>'
+  +'<p class="hint" style="margin-top:4px">Excluir ou cancelar uma venda externa devolve os itens ao estoque e desfaz o lançamento no caixa/crediário, igual às vendas da loja.</p></div>';
+}
+function bindExternaCards(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-recibo-ext]"),function(b){ b.onclick=function(){ var v=state.vendas.filter(function(x){return x.id==b.getAttribute("data-recibo-ext");})[0]; if(!v) return; var g=grupoDe(v); if(g.length>1) abrirReciboGrupo(g); else abrirRecibo(v); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ext-status]"),function(sel){ sel.onchange=async function(){
+    var v=state.vendas.filter(function(x){return x.id==sel.getAttribute("data-ext-status");})[0]; if(!v) return;
+    var rows=grupoDe(v); var novo=sel.value; var eraAtiva=v.status==="concluida"||v.status==="entregue"; var novaAtiva=novo==="concluida"||novo==="entregue";
+    if(eraAtiva && !novaAtiva){
+      for(var i=0;i<rows.length;i++){ await estornarVenda(rows[i]); await upd("loja_vendas", rows[i].id, {status:novo,caixa_id:null,crediario_id:null}); }
+      toast("Venda externa cancelada e estornada.");
+    } else if(!eraAtiva && novaAtiva){
+      for(var j=0;j<rows.length;j++){ await upd("loja_vendas", rows[j].id, {status:novo}); await aplicarEstoqueVenda(rows[j]); }
+      var t=totaisGrupoV(rows);
+      var princ=Object.assign({}, rows[0], {status:novo, valor_total_centavos:t.total, produto_descricao: rows.length>1 ? rows.length+" itens" : rows[0].produto_descricao});
+      await aplicarFinanceiroVenda(princ, rows[0].valor_pago_centavos||0);
+      toast("Venda externa reativada.");
+    } else {
+      for(var k=0;k<rows.length;k++) await upd("loja_vendas", rows[k].id, {status:novo});
+      toast("Status atualizado.");
+    }
+    loadAll();
+  }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del-ext]"),function(b){ b.onclick=async function(){
+    var v=state.vendas.filter(function(x){return x.id==b.getAttribute("data-del-ext");})[0]; if(!v) return;
+    var rows=grupoDe(v);
+    if(!(await showConfirm("Excluir esta venda externa ("+rows.length+" item(ns))? Se estava ativa, o estoque e os lançamentos são estornados."))) return;
+    for(var i=0;i<rows.length;i++){
+      if(rows[i].status==="concluida"||rows[i].status==="entregue") await estornarVenda(rows[i]);
+      var r=await sb.from("loja_vendas").delete().eq("id",rows[i].id).eq("loja_id",state.user.id);
+      if(r.error){ toast("Erro: "+r.error.message); return; }
+    }
+    toast("Venda externa excluída."); loadAll();
+  }; });
+}
+function rExterna(){
+  var todas=vendasExternasTodas();
+  var ativas=todas.filter(function(v){return v.status!=="cancelada";});
+  var totalGeral=ativas.reduce(function(s,v){return s+(v.valor_total_centavos||0);},0);
+  var mesAtual=today().slice(0,7);
+  var doMes=ativas.filter(function(v){return String(v.data_venda||"").slice(0,7)===mesAtual;});
+  var totalMes=doMes.reduce(function(s,v){return s+(v.valor_total_centavos||0);},0);
+  var porVend={};
+  agruparVendas(doMes).forEach(function(g){ var n=externaVendedora(g.rows[0].observacao)||"—"; if(!porVend[n]) porVend[n]={total:0,count:0}; porVend[n].total+=g.rows.reduce(function(s,r){return s+(r.valor_total_centavos||0);},0); porVend[n].count+=1; });
+  var vendNomes=Object.keys(porVend).sort(function(a,b){return porVend[b].total-porVend[a].total;});
+  var mesRotulo=new Date(today()+"T12:00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  var totais='<section class="panel"><div class="grid2"><div><small style="color:var(--ink2);font-weight:600">Total geral de vendas externas</small><div style="font-family:Archivo;font-size:1.6rem;font-weight:800">'+brl(totalGeral)+'</div></div>'
+    +'<div><small style="color:var(--ink2);font-weight:600">Total vendido neste mês ('+esc(mesRotulo)+')</small><div style="font-family:Archivo;font-size:1.6rem;font-weight:800">'+brl(totalMes)+'</div></div></div>'
+    +(vendNomes.length?'<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><b>Por vendedora neste mês</b>'+vendNomes.map(function(n){ return '<div class="recibo-row"><span class="k" style="color:var(--ink)">'+esc(n)+' <span style="color:var(--ink2)">• '+porVend[n].count+' venda(s)</span></span><span class="v">'+brl(porVend[n].total)+'</span></div>'; }).join("")+'</div>':"")
+    +'<p class="hint" style="margin-top:8px">Vendas externas não entram nos totais da aba Vendas nem do Painel — ficam só aqui. O estoque, o caixa e o crediário do cliente são atualizados na hora do registro, como numa venda da loja.</p></section>';
+  var fx=state.extFiltro;
+  var q=(state.search.externa||"").toLowerCase();
+  var list=todas.filter(function(v){
+    if(fx.vend && externaVendedora(v.observacao)!==fx.vend) return false;
+    var d=String(v.data_venda||"").slice(0,10);
+    if(fx.de && d<fx.de) return false;
+    if(fx.ate && d>fx.ate) return false;
+    if(q && (v.cliente_nome+" "+(v.produto_descricao||"")+" "+(v.codigo_estoque||"")+" "+externaVendedora(v.observacao)).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var form = state.showForm.externa ? externaFormHTML() : "";
+  var grupos=agruparVendas(list);
+  var rows = grupos.length ? '<div class="rows">'+grupos.map(function(g){ return externaCardHTML(g.rows); }).join("")+'</div>'
+    : '<div class="empty"><b>Nenhuma venda externa aqui</b>Registre com + Venda externa quando uma vendedora de fora vender para um cliente dela. A venda aparece aqui, separada das vendas da loja.</div>';
+  var filtro='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px">'
+    +'<div><label>Vendedora</label><select id="extFiltroVend" style="width:auto;min-width:170px"><option value="">Todas as vendedoras</option>'
+    +vendedorasConhecidas().map(function(n){ return '<option value="'+esc(n)+'"'+(fx.vend===n?" selected":"")+'>'+esc(n)+'</option>'; }).join("")+'</select></div>'
+    +'<div><label>De</label><input type="date" id="extFiltroDe" value="'+esc(fx.de)+'" /></div>'
+    +'<div><label>Até</label><input type="date" id="extFiltroAte" value="'+esc(fx.ate)+'" /></div>'
+    +'<button class="btn small" type="button" id="extFiltroMes">Este mês</button><button class="btn small" type="button" id="extFiltroTudo">Tudo</button></div>';
+  setTimeout(function(){
+    bindExternaForm(); bindExternaCards();
+    var fv=$("extFiltroVend"); if(fv) fv.onchange=function(){ state.extFiltro.vend=fv.value; render(); };
+    var fdI=$("extFiltroDe"); if(fdI) fdI.onchange=function(){ state.extFiltro.de=fdI.value; render(); };
+    var faI=$("extFiltroAte"); if(faI) faI.onchange=function(){ state.extFiltro.ate=faI.value; render(); };
+    var fm=$("extFiltroMes"); if(fm) fm.onclick=function(){ var t=today(); state.extFiltro.de=t.slice(0,8)+"01"; state.extFiltro.ate=t; render(); };
+    var ft=$("extFiltroTudo"); if(ft) ft.onclick=function(){ state.extFiltro.de=""; state.extFiltro.ate=""; render(); };
+  },0);
+  return totais+'<section class="panel"><div class="panel-head"><h2>Venda Externa</h2>'+searchBox("externa","Buscar cliente, produto, código ou vendedora…")+'<div class="sp"></div><button class="btn primary small" data-toggle-form="externa">+ Venda externa</button></div>'+filtro+form+rows+dlProdutos()+'</section>';
 }
 
 /* ---------- MAIS VENDIDOS ---------- */
 function rVendidos(){
-  var porCodigo={}, porProduto={};
-  state.movs.filter(function(m){return m.tipo==="saida";}).forEach(function(m){ porCodigo[m.codigo]=(porCodigo[m.codigo]||0)+(m.quantidade||0); });
-  vendasAtivas().forEach(function(v){ var k=v.produto_descricao||"—"; porProduto[k]=(porProduto[k]||0)+(v.quantidade||0); });
-  var nomePorCodigo={}; state.estoque.forEach(function(i){ nomePorCodigo[i.codigo]=i.nome; });
-  var rankC=Object.keys(porCodigo).map(function(k){return {k:k,q:porCodigo[k]};}).sort(function(a,b){return b.q-a.q;}).slice(0,15);
-  var rankP=Object.keys(porProduto).map(function(k){return {k:k,q:porProduto[k]};}).sort(function(a,b){return b.q-a.q;}).slice(0,15);
-  function rank(list, label){ if(!list.length) return '<p class="hint">Sem saídas registradas ainda.</p>';
-    return '<div class="rows">'+list.map(function(r,i){ return '<div class="row-card"><div class="top"><span class="rank-num">'+(i+1)+'.</span><span class="title">'+esc(label(r))+'</span><span class="val">'+r.q+' un.</span></div></div>'; }).join("")+'</div>'; }
-  return '<div class="grid2"><section class="panel"><div class="panel-head"><h2>Por código do estoque</h2></div>'+rank(rankC,function(r){ return (nomePorCodigo[r.k]||"Produto")+" — cód. "+r.k; })+'</section>'
-    +'<section class="panel"><div class="panel-head"><h2>Por produto vendido</h2></div>'+rank(rankP,function(r){ return r.k; })+'</section></div>';
+  var porCodigo={}, ultSaida={};
+  state.movs.filter(function(m){return m.tipo==="saida";}).forEach(function(m){
+    porCodigo[m.codigo]=(porCodigo[m.codigo]||0)+(m.quantidade||0);
+    if(!ultSaida[m.codigo] || String(m.data||"")>String(ultSaida[m.codigo])) ultSaida[m.codigo]=m.data;
+  });
+  var itemPorCodigo={}; state.estoque.forEach(function(i){ itemPorCodigo[i.codigo]=i; });
+  var totalSaidasUn=Object.keys(porCodigo).reduce(function(s,k){return s+porCodigo[k];},0);
+  var totalSaidasReg=state.movs.filter(function(m){return m.tipo==="saida";}).length;
+  var rankC=Object.keys(porCodigo).map(function(k){ var it=itemPorCodigo[k]; return {k:k,q:porCodigo[k],nome:it?it.nome:"Produto",preco:it?(it.preco_centavos||0):0,estq:it?(it.quantidade||0):0,ult:ultSaida[k]}; }).sort(function(a,b){return b.q-a.q;});
+  var maxUn=rankC.length?rankC[0].q:1;
+  var porCred={};
+  state.crediario.forEach(function(c){
+    var p=(c.descricao_produto||"").trim();
+    if(!p || /^saldo em aberto/i.test(p)) return;
+    if(!porCred[p]) porCred[p]={vendas:0,total:0};
+    porCred[p].vendas+=1; porCred[p].total+=(c.valor_total_centavos||0);
+  });
+  var rankP=Object.keys(porCred).map(function(k){return {k:k,v:porCred[k].vendas,t:porCred[k].total};}).sort(function(a,b){return b.t-a.t;});
+  var rankCHtml = rankC.length ? '<div class="rows">'+rankC.map(function(r,i){
+    return '<div class="row-card"><div class="top"><span class="rank-num">'+(i+1)+'º</span>'+(itemPorCodigo[r.k]&&itemPorCodigo[r.k].foto?'<img class="estoque-thumb" style="width:44px;height:44px" src="'+itemPorCodigo[r.k].foto+'" alt="Foto de '+esc(r.nome)+'" />':"")+'<span class="title">'+esc(r.nome)+'</span><span class="val">'+r.q+' un.</span></div>'
+    +'<div class="meta">Cód. '+esc(r.k)+' • '+brl(r.preco)+' • Estoque atual: '+r.estq+' un.'+(r.ult?' • Última saída '+fmtDate(r.ult):"")+' • Receita '+brl(r.q*r.preco)+'</div>'
+    +'<div class="progress"><i style="width:'+Math.round(r.q/Math.max(1,maxUn)*100)+'%"></i></div></div>';
+  }).join("")+'</div>' : '<div class="empty"><b>Ainda não há saídas registradas</b>Quando você registrar uma saída na aba Estoque (pelo código e quantidade), o item entra neste ranking automaticamente.</div>';
+  var rankPHtml = rankP.length ? '<div class="rows">'+rankP.map(function(r,i){
+    return '<div class="row-card"><div class="top"><span class="rank-num">'+(i+1)+'º</span><span class="title">'+esc(r.k)+'</span><span class="val">'+brl(r.t)+'</span></div><div class="meta">'+r.v+' venda(s) no crediário</div></div>';
+  }).join("")+'</div>' : '<div class="empty"><b>Nenhuma venda de produto identificada no crediário</b>Saldos genéricos sem a descrição do produto não entram aqui. Novas vendas do crediário com a descrição do produto aparecem neste ranking.</div>';
+  return '<section class="panel"><small style="color:var(--ink2);font-weight:600">Saídas registradas no estoque</small><div style="font-family:Archivo;font-size:1.6rem;font-weight:800">'+totalSaidasUn+' un.</div><p class="hint">em '+totalSaidasReg+' registro(s) de saída. O ranking abaixo usa as saídas lançadas na aba Estoque, pelo código do item. Receita = unidades que saíram × preço de venda atual do item.</p></section>'
+    +'<section class="panel"><div class="panel-head"><h2>Mais vendidos — saídas do estoque</h2></div>'+rankCHtml+'</section>'
+    +'<section class="panel"><div class="panel-head"><h2>Mais vendidos — vendas no crediário</h2></div>'+rankPHtml+'</section>';
 }
 
 /* ---------- CONCLUIR PEDIDO ---------- */
@@ -1830,6 +2767,26 @@ function abrirConcluir(id){
   atualizaCfTotal();
   $("cfDescR").oninput=function(){ atualizaCfTotal(); };
   $("cfDescP").oninput=function(){ atualizaCfTotal(); };
+  var ab=$("cfAtacadoBtn");
+  if(ab){
+    ab.style.display = rows.length===1 ? "" : "none";
+    ab.onclick=function(){
+      if(rows.length!==1) return;
+      var r0=rows[0];
+      var sub0=(r0.preco_unit_centavos||0)*(r0.quantidade||1);
+      var desc0=rows.reduce(function(s,r){return s+(r.desconto_centavos||0);},0);
+      abrirAtacado({ nome:r0.produto_descricao, codigo:r0.codigo_estoque||"", varejo:r0.preco_unit_centavos||0, quantidade:r0.quantidade||1,
+        pctInicial: (sub0>0&&desc0>0)?(desc0/sub0*100):undefined,
+        textoAplicar:"Aplicar preço de atacado nesta venda",
+        onAplicar:function(atacCent){
+          var d=Math.max(0, ((r0.preco_unit_centavos||0)-atacCent)*(r0.quantidade||1));
+          $("cfDescR").value=(d/100).toFixed(2);
+          $("cfDescP").value=0;
+          atualizaCfTotal();
+          toast("Desconto do atacado aplicado na conclusão: − "+brl(d)+".");
+        } });
+    };
+  }
   $("concluirBack").classList.add("open");
 }
 function atualizaCfTotal(){
